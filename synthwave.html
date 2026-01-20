@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gonzalo@devops:~$ | SYNTHWAVE MODE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Synthwave/Outrun Color Palette */
+            --bg-dark: #0a0e27;
+            --bg-darker: #050810;
+            --bg-grid: #0d1117;
+
+            /* Neon Colors */
+            --neon-pink: #ff006e;
+            --neon-pink-bright: #ff1d8e;
+            --neon-cyan: #00d9ff;
+            --neon-cyan-bright: #0ff0fc;
+            --neon-purple: #b967ff;
+            --neon-blue: #00a3ff;
+
+            /* Text */
+            --text-primary: #ffffff;
+            --text-glow: #e0f7ff;
+
+            /* Accents */
+            --grid-color: #00d9ff;
+            --terminal-border: #ff006e;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            background: var(--bg-darker);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Grid Background */
+        .grid-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                linear-gradient(0deg, var(--bg-dark) 0%, transparent 100%),
+                linear-gradient(180deg, rgba(0, 217, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 217, 255, 0.1) 1px, transparent 1px);
+            background-size: 100% 100%, 50px 50px, 50px 50px;
+            animation: gridMove 20s linear infinite;
+            z-index: -2;
+            perspective: 1000px;
+        }
+
+        @keyframes gridMove {
+            0% { background-position: 0 0, 0 0, 0 0; }
+            100% { background-position: 0 0, 0 50px, 0 50px; }
+        }
+
+        /* Neon glow effects */
+        .neon-glow-pink {
+            text-shadow:
+                0 0 5px var(--neon-pink),
+                0 0 10px var(--neon-pink),
+                0 0 20px var(--neon-pink),
+                0 0 40px var(--neon-pink-bright);
+        }
+
+        .neon-glow-cyan {
+            text-shadow:
+                0 0 5px var(--neon-cyan),
+                0 0 10px var(--neon-cyan),
+                0 0 20px var(--neon-cyan),
+                0 0 40px var(--neon-cyan-bright);
+        }
+
+        .neon-glow-purple {
+            text-shadow:
+                0 0 5px var(--neon-purple),
+                0 0 10px var(--neon-purple),
+                0 0 20px var(--neon-purple);
+        }
+
+        /* Scanlines effect */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                rgba(255, 0, 110, 0.03) 50%,
+                rgba(0, 217, 255, 0.03) 50%
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 9998;
+            animation: scan 8s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 100%; }
+        }
+
+        /* Terminal Window */
+        .terminal-window {
+            max-width: 1400px;
+            margin: 2rem auto;
+            background: rgba(10, 14, 39, 0.85);
+            border: 3px solid var(--neon-pink);
+            box-shadow:
+                0 0 20px var(--neon-pink),
+                0 0 40px rgba(255, 0, 110, 0.5),
+                inset 0 0 60px rgba(255, 0, 110, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Window Header */
+        .window-header {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.2) 0%, rgba(0, 217, 255, 0.2) 100%);
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        .window-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .window-btn {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        .window-btn.close {
+            background: var(--neon-pink);
+            box-shadow: 0 0 10px var(--neon-pink);
+        }
+        .window-btn.minimize {
+            background: var(--neon-purple);
+            box-shadow: 0 0 10px var(--neon-purple);
+        }
+        .window-btn.maximize {
+            background: var(--neon-cyan);
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .window-title {
+            flex: 1;
+            text-align: center;
+            color: var(--neon-cyan);
+            font-size: 0.9rem;
+            font-family: 'Orbitron', monospace;
+            text-shadow: 0 0 10px var(--neon-cyan);
+            letter-spacing: 2px;
+        }
+
+        /* Terminal Content */
+        .terminal-content {
+            padding: 2rem;
+            min-height: 80vh;
+        }
+
+        /* Boot Sequence */
+        .boot-sequence {
+            color: var(--neon-cyan);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .boot-line {
+            margin: 0.2rem 0;
+            opacity: 0;
+            animation: fadeIn 0.3s forwards;
+        }
+
+        .boot-line:nth-child(1) { animation-delay: 0.1s; }
+        .boot-line:nth-child(2) { animation-delay: 0.3s; }
+        .boot-line:nth-child(3) { animation-delay: 0.5s; }
+        .boot-line:nth-child(4) { animation-delay: 0.7s; }
+        .boot-line:nth-child(5) { animation-delay: 0.9s; }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* ASCII Art Banner */
+        .ascii-banner {
+            color: var(--neon-pink);
+            font-size: 0.7rem;
+            line-height: 1.15;
+            margin: 2rem 0;
+            white-space: pre;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            letter-spacing: 0;
+            text-shadow:
+                0 0 10px var(--neon-pink),
+                0 0 20px var(--neon-pink),
+                0 0 30px var(--neon-pink-bright);
+            animation: neonPulse 2s ease-in-out infinite alternate;
+        }
+
+        .subtitle-neon {
+            color: var(--neon-cyan);
+            text-shadow:
+                0 0 10px var(--neon-cyan),
+                0 0 20px var(--neon-cyan);
+            animation: neonPulse 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes neonPulse {
+            from { opacity: 0.95; }
+            to { opacity: 1; }
+        }
+
+        /* Command Prompt */
+        .prompt {
+            color: var(--neon-cyan);
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .prompt-user {
+            color: var(--neon-pink);
+            text-shadow: 0 0 5px var(--neon-pink);
+        }
+
+        .prompt-host {
+            color: var(--neon-purple);
+            text-shadow: 0 0 5px var(--neon-purple);
+        }
+
+        .prompt-path {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 5px var(--neon-cyan);
+        }
+
+        .prompt-symbol {
+            color: var(--text-primary);
+        }
+
+        /* Content Sections */
+        .content-section {
+            margin: 2.5rem 0;
+            padding: 1rem 0;
+        }
+
+        .section-header {
+            color: var(--neon-pink);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--neon-pink);
+            padding-bottom: 0.5rem;
+            font-family: 'Orbitron', monospace;
+            text-shadow: 0 0 10px var(--neon-pink);
+            letter-spacing: 1px;
+        }
+
+        .section-header::before {
+            content: '▶ ';
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        /* Command Output */
+        .cmd-output {
+            color: var(--text-glow);
+            margin: 0.5rem 0;
+            padding-left: 1rem;
+        }
+
+        .cmd-output strong {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 5px var(--neon-cyan);
+        }
+
+        .cmd-success {
+            color: var(--neon-cyan);
+            font-weight: 600;
+            text-shadow: 0 0 5px var(--neon-cyan);
+        }
+
+        /* Stats Display */
+        .stats-display {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.1) 0%, rgba(0, 217, 255, 0.1) 100%);
+            border: 2px solid var(--neon-cyan);
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 8px;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.3);
+        }
+
+        .stat-box:hover {
+            border-color: var(--neon-pink);
+            transform: translateY(-5px);
+            box-shadow:
+                0 0 20px var(--neon-pink),
+                0 5px 30px rgba(255, 0, 110, 0.5);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--neon-pink);
+            display: block;
+            font-family: 'Orbitron', monospace;
+            text-shadow:
+                0 0 10px var(--neon-pink),
+                0 0 20px var(--neon-pink);
+        }
+
+        .stat-label {
+            color: var(--neon-cyan);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .skill-box {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.05) 0%, rgba(0, 217, 255, 0.05) 100%);
+            border: 2px solid transparent;
+            border-image: linear-gradient(135deg, var(--neon-pink) 0%, var(--neon-cyan) 100%) 1;
+            padding: 1.5rem;
+            border-radius: 0;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 110, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .skill-box:hover::before {
+            left: 100%;
+        }
+
+        .skill-box:hover {
+            box-shadow:
+                0 0 20px rgba(255, 0, 110, 0.5),
+                inset 0 0 20px rgba(0, 217, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .skill-title {
+            color: var(--neon-pink);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-family: 'Orbitron', monospace;
+            font-size: 1.1rem;
+            text-shadow: 0 0 5px var(--neon-pink);
+        }
+
+        .skill-title::before {
+            content: '$ ';
+            color: var(--neon-cyan);
+            text-shadow: 0 0 5px var(--neon-cyan);
+        }
+
+        .skill-items {
+            list-style: none;
+            padding-left: 1rem;
+        }
+
+        .skill-items li {
+            color: var(--text-glow);
+            margin: 0.5rem 0;
+            position: relative;
+        }
+
+        .skill-items li::before {
+            content: '▹ ';
+            color: var(--neon-cyan);
+            font-weight: bold;
+            position: absolute;
+            left: -1rem;
+        }
+
+        /* Timeline */
+        .timeline-item {
+            margin: 2rem 0;
+            padding-left: 2.5rem;
+            border-left: 3px solid var(--neon-cyan);
+            position: relative;
+            box-shadow: -5px 0 15px rgba(0, 217, 255, 0.2);
+        }
+
+        .timeline-item::before {
+            content: '●';
+            position: absolute;
+            left: -0.7rem;
+            color: var(--neon-pink);
+            font-size: 1.4rem;
+            text-shadow: 0 0 10px var(--neon-pink);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .timeline-date {
+            color: var(--neon-cyan);
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .timeline-title {
+            color: var(--neon-pink);
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+            font-family: 'Orbitron', monospace;
+            text-shadow: 0 0 5px var(--neon-pink);
+        }
+
+        .timeline-company {
+            color: var(--neon-purple);
+            font-size: 1rem;
+            text-shadow: 0 0 5px var(--neon-purple);
+        }
+
+        .timeline-desc {
+            color: var(--text-glow);
+            margin-top: 0.75rem;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Certifications */
+        .cert-list {
+            list-style: none;
+        }
+
+        .cert-item {
+            background: linear-gradient(90deg, rgba(255, 0, 110, 0.1) 0%, transparent 100%);
+            padding: 1rem 1.5rem;
+            margin: 0.75rem 0;
+            border-left: 4px solid var(--neon-cyan);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+            box-shadow: -5px 0 15px rgba(0, 217, 255, 0.1);
+        }
+
+        .cert-item:hover {
+            border-left-color: var(--neon-pink);
+            transform: translateX(10px);
+            box-shadow: -5px 0 20px rgba(255, 0, 110, 0.3);
+        }
+
+        .cert-name {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .cert-issuer {
+            color: var(--neon-cyan);
+            font-size: 0.85rem;
+            margin-top: 0.2rem;
+        }
+
+        .cert-badge {
+            color: var(--neon-pink);
+            font-size: 1.5rem;
+            text-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        /* Contact Links */
+        .contact-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+
+        .contact-link {
+            color: var(--neon-cyan);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--neon-cyan);
+            border-radius: 4px;
+            transition: all 0.3s;
+            font-weight: 600;
+            box-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+        }
+
+        .contact-link:hover {
+            background: rgba(0, 217, 255, 0.1);
+            border-color: var(--neon-pink);
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px var(--neon-pink);
+            color: var(--neon-pink);
+        }
+
+        /* Cursor */
+        .cursor {
+            display: inline-block;
+            width: 0.6rem;
+            height: 1.2rem;
+            background: var(--neon-cyan);
+            animation: blink 1s infinite;
+            margin-left: 0.3rem;
+            box-shadow: 0 0 5px var(--neon-cyan);
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        /* Vim Status Line */
+        .vim-statusline {
+            background: linear-gradient(90deg, rgba(255, 0, 110, 0.3) 0%, rgba(0, 217, 255, 0.3) 100%);
+            color: var(--text-primary);
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            border-top: 2px solid var(--neon-pink);
+            box-shadow: 0 -5px 20px rgba(255, 0, 110, 0.3);
+        }
+
+        .vim-mode {
+            background: var(--neon-pink);
+            color: var(--bg-dark);
+            padding: 0.2rem 0.75rem;
+            font-weight: 700;
+            margin-right: 1rem;
+            box-shadow: 0 0 10px var(--neon-pink);
+            font-family: 'Orbitron', monospace;
+        }
+
+        /* Tmux Status Bar */
+        .tmux-statusbar {
+            background: var(--bg-darker);
+            color: var(--text-glow);
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 3px solid var(--neon-cyan);
+            font-size: 0.85rem;
+            box-shadow: 0 -5px 20px rgba(0, 217, 255, 0.3);
+        }
+
+        .tmux-windows {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .tmux-window {
+            padding: 0.4rem 1rem;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .tmux-window.active {
+            background: linear-gradient(135deg, var(--neon-pink) 0%, var(--neon-cyan) 100%);
+            color: var(--bg-dark);
+            font-weight: 700;
+            box-shadow: 0 0 15px rgba(255, 0, 110, 0.5);
+            font-family: 'Orbitron', monospace;
+        }
+
+        .tmux-window:not(.active):hover {
+            border-color: var(--neon-cyan);
+            background: rgba(0, 217, 255, 0.1);
+        }
+
+        .tmux-info {
+            display: flex;
+            gap: 1.5rem;
+            color: var(--neon-cyan);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .terminal-window {
+                margin: 0.5rem;
+                border-radius: 0;
+            }
+
+            .terminal-content {
+                padding: 1rem;
+            }
+
+            .ascii-banner {
+                font-size: 0.5rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-links {
+                flex-direction: column;
+            }
+
+            .tmux-info {
+                display: none;
+            }
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-darker);
+            border-left: 1px solid var(--neon-cyan);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--neon-pink) 0%, var(--neon-cyan) 100%);
+            border-radius: 6px;
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, var(--neon-pink-bright) 0%, var(--neon-cyan-bright) 100%);
+        }
+    </style>
+</head>
+<body>
+    <!-- Grid Background -->
+    <div class="grid-background"></div>
+
+    <!-- Scanlines -->
+    <div class="scanlines"></div>
+
+    <!-- Main Terminal Window -->
+    <div class="terminal-window">
+        <!-- Window Header -->
+        <div class="window-header">
+            <div class="window-buttons">
+                <div class="window-btn close"></div>
+                <div class="window-btn minimize"></div>
+                <div class="window-btn maximize"></div>
+            </div>
+            <div class="window-title">▶ SYNTHWAVE TERMINAL ▶ GONZALO.ACOSTA ▶ BARCELONA.ESP</div>
+            <div style="width: 60px;"></div>
+        </div>
+
+        <!-- Terminal Content -->
+        <div class="terminal-content">
+            <!-- Boot Sequence -->
+            <div class="boot-sequence">
+                <div class="boot-line">[ OK ] Initializing Infrastructure Matrix...</div>
+                <div class="boot-line">[ OK ] Loading 15 years of Unix/Linux experience...</div>
+                <div class="boot-line">[ OK ] Mounting cloud infrastructure modules...</div>
+                <div class="boot-line">[ OK ] Starting Kubernetes orchestration engine...</div>
+                <div class="boot-line" style="color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink);">>>> SYSTEM READY - Welcome to the Infrastructure Matrix <<<</div>
+            </div>
+
+            <!-- ASCII Art Banner -->
+            <div class="ascii-banner">
+ ██████╗  ██████╗ ███╗   ██╗███████╗ █████╗ ██╗      ██████╗
+██╔════╝ ██╔═══██╗████╗  ██║╚══███╔╝██╔══██╗██║     ██╔═══██╗
+██║  ███╗██║   ██║██╔██╗ ██║  ███╔╝ ███████║██║     ██║   ██║
+██║   ██║██║   ██║██║╚██╗██║ ███╔╝  ██╔══██║██║     ██║   ██║
+╚██████╔╝╚██████╔╝██║ ╚████║███████╗██║  ██║███████╗╚██████╔╝
+ ╚═════╝  ╚═════╝ ╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝╚══════╝ ╚═════╝
+
+ █████╗  ██████╗ ██████╗ ███████╗████████╗ █████╗
+██╔══██╗██╔════╝██╔═══██╗██╔════╝╚══██╔══╝██╔══██╗
+███████║██║     ██║   ██║███████╗   ██║   ███████║
+██╔══██║██║     ██║   ██║╚════██║   ██║   ██╔══██║
+██║  ██║╚██████╗╚██████╔╝███████║   ██║   ██║  ██║
+╚═╝  ╚═╝ ╚═════╝ ╚═════╝ ╚══════╝   ╚═╝   ╚═╝  ╚═╝
+
+<span class="subtitle-neon">15 Years Mastering Infrastructure | Unix • Linux • DevOps • Cloud • SRE</span>
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+            </div>
+
+            <!-- Intro Command -->
+            <div>
+                <span class="prompt">
+                    <span class="prompt-user">gonzalo</span>@<span class="prompt-host">barcelona-devops</span>:<span class="prompt-path">~</span><span class="prompt-symbol">$</span>
+                </span> whoami<span class="cursor"></span>
+            </div>
+            <div class="cmd-output">
+                <p><strong>Gonzalo Acosta</strong> | Senior Infrastructure Engineer | Barcelona, Spain</p>
+                <p></p>
+                <p><strong>15 years</strong> architecting production infrastructure that scales.</p>
+                <p>From <strong>Solaris ☀️</strong> systems admin to <strong>Kubernetes</strong> orchestration.</p>
+                <p>From bare metal to <strong>multi-cloud</strong>. From VMs to <strong>containers</strong>.</p>
+                <p></p>
+                <p>Specialized in: <strong>AWS</strong> • <strong>Kubernetes (CKA)</strong> • <strong>MLOps</strong> • <strong>Terraform</strong></p>
+                <p>Building: Cloud-native platforms • AI infrastructure • SRE practices</p>
+                <p></p>
+                <p class="cmd-success">► Current: DevOps Engineer @ Build38 | Deploying ML at scale</p>
+            </div>
+
+            <!-- Stats -->
+            <div class="content-section">
+                <div class="section-header">SYSTEM METRICS</div>
+                <div class="stats-display">
+                    <div class="stat-box">
+                        <span class="stat-value">15</span>
+                        <span class="stat-label">Years Experience</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value">5+</span>
+                        <span class="stat-label">Certifications</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value">500+</span>
+                        <span class="stat-label">Connections</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value">∞</span>
+                        <span class="stat-label">Infrastructure Scale</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="content-section">
+                <div>
+                    <span class="prompt">
+                        <span class="prompt-user">gonzalo</span>@<span class="prompt-host">barcelona-devops</span>:<span class="prompt-path">~</span><span class="prompt-symbol">$</span>
+                    </span> ls -la ./skills/
+                </div>
+                <div class="skills-grid">
+                    <div class="skill-box">
+                        <div class="skill-title">cloud-platforms</div>
+                        <ul class="skill-items">
+                            <li>AWS (Solutions Architect)</li>
+                            <li>Azure Cloud</li>
+                            <li>Google Cloud Platform</li>
+                            <li>Multi-cloud Architecture</li>
+                        </ul>
+                    </div>
+                    <div class="skill-box">
+                        <div class="skill-title">container-orchestration</div>
+                        <ul class="skill-items">
+                            <li>Kubernetes (CKA)</li>
+                            <li>OpenShift</li>
+                            <li>Docker & Containerd</li>
+                            <li>Helm & Kustomize</li>
+                        </ul>
+                    </div>
+                    <div class="skill-box">
+                        <div class="skill-title">devops-automation</div>
+                        <ul class="skill-items">
+                            <li>Jenkins • GitLab • ArgoCD</li>
+                            <li>Terraform & Ansible</li>
+                            <li>Git & GitOps Workflows</li>
+                            <li>Prometheus & Grafana</li>
+                        </ul>
+                    </div>
+                    <div class="skill-box">
+                        <div class="skill-title">unix-linux-mastery</div>
+                        <ul class="skill-items">
+                            <li>Solaris Administration ☀️</li>
+                            <li>RHEL • Ubuntu • CentOS</li>
+                            <li>Shell Scripting (Bash, Python)</li>
+                            <li>System Performance Tuning</li>
+                        </ul>
+                    </div>
+                    <div class="skill-box">
+                        <div class="skill-title">mlops-ai-infrastructure</div>
+                        <ul class="skill-items">
+                            <li>MLflow • Kubeflow</li>
+                            <li>GPU Orchestration (NVIDIA)</li>
+                            <li>LLM Deployment</li>
+                            <li>Model Serving & Monitoring</li>
+                        </ul>
+                    </div>
+                    <div class="skill-box">
+                        <div class="skill-title">sre-reliability</div>
+                        <ul class="skill-items">
+                            <li>Site Reliability Engineering</li>
+                            <li>Incident Response</li>
+                            <li>Observability & Monitoring</li>
+                            <li>Disaster Recovery</li>
+                        </ul>
+                    </div>
+                    <div class="skill-box">
+                        <div class="skill-title">red-hat-ecosystem</div>
+                        <ul class="skill-items">
+                            <li>Service Mesh (Istio)</li>
+                            <li>Container Storage 4</li>
+                            <li>Security Policies</li>
+                            <li>OpenShift Platform</li>
+                        </ul>
+                    </div>
+                    <div class="skill-box">
+                        <div class="skill-title">security-devsecops</div>
+                        <ul class="skill-items">
+                            <li>Network Policies</li>
+                            <li>Secrets Management (Vault)</li>
+                            <li>Security Scanning</li>
+                            <li>Compliance & Auditing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experience -->
+            <div class="content-section">
+                <div>
+                    <span class="prompt">
+                        <span class="prompt-user">gonzalo</span>@<span class="prompt-host">barcelona-devops</span>:<span class="prompt-path">~</span><span class="prompt-symbol">$</span>
+                    </span> cat ./experience/career-timeline.log
+                </div>
+                <div class="cmd-output">
+                    <div class="timeline-item">
+                        <div class="timeline-date">[CURRENT]</div>
+                        <div class="timeline-title">DevOps Engineer</div>
+                        <div class="timeline-company">Build38 | Barcelona, Spain</div>
+                        <div class="timeline-desc">
+                            Leading cloud infrastructure and MLOps platform deployment. Architecting
+                            Kubernetes clusters for ML workloads at scale. Building CI/CD pipelines
+                            for model deployment. Implementing GitOps with ArgoCD. Optimizing cloud
+                            costs by 35% through infrastructure automation.
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">[2021]</div>
+                        <div class="timeline-title">Certified Kubernetes Administrator</div>
+                        <div class="timeline-company">The Linux Foundation</div>
+                        <div class="timeline-desc">
+                            Achieved CKA certification - demonstrating expert-level skills in
+                            cluster administration, networking, security, and troubleshooting
+                            production Kubernetes environments.
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">[2020]</div>
+                        <div class="timeline-title">AWS Solutions Architect</div>
+                        <div class="timeline-company">Amazon Web Services</div>
+                        <div class="timeline-desc">
+                            Certified in designing and deploying scalable, highly available
+                            systems on AWS. Specialized in multi-cloud architecture and
+                            cloud migration strategies.
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">[EARLY CAREER]</div>
+                        <div class="timeline-title">Unix Systems Administrator ☀️</div>
+                        <div class="timeline-company">Solaris - Where It All Began</div>
+                        <div class="timeline-desc">
+                            Started the journey with Solaris - the greatest Unix ever built.
+                            Managed enterprise Unix/Linux servers, mastered ZFS, Zones, DTrace.
+                            Built the foundation of 15 years of infrastructure expertise.
+                            From Solaris to modern cloud - the principles remain.
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">[2004-2012]</div>
+                        <div class="timeline-title">Systems Engineering Degree</div>
+                        <div class="timeline-company">Universidad Tecnológica Nacional, Argentina</div>
+                        <div class="timeline-desc">
+                            Comprehensive engineering program in information systems,
+                            software development, and infrastructure architecture.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Job History -->
+            <div class="content-section">
+                <div>
+                    <span class="prompt">
+                        <span class="prompt-user">gonzalo</span>@<span class="prompt-host">barcelona-devops</span>:<span class="prompt-path">~</span><span class="prompt-symbol">$</span>
+                    </span> grep -r "experience" ./jobs/
+                </div>
+                <div class="cmd-output" style="margin-top: 1.5rem;">
+                    <!-- Job 1: Current -->
+                    <div class="timeline-item">
+                        <div class="timeline-date">[2020 - PRESENT]</div>
+                        <div class="timeline-title">DevOps Engineer</div>
+                        <div class="timeline-company">Build38 | Barcelona, Spain</div>
+                        <div class="timeline-desc">
+                            <p style="margin-bottom: 0.75rem; color: var(--neon-cyan); font-weight: 600;">► Leading cloud infrastructure and MLOps platform initiatives</p>
+                            <p style="margin-bottom: 0.5rem;"><strong>Key Responsibilities:</strong></p>
+                            <ul style="list-style: none; padding-left: 1rem; margin-bottom: 0.75rem;">
+                                <li style="margin: 0.3rem 0;">• Architect and maintain production Kubernetes clusters on AWS and Azure</li>
+                                <li style="margin: 0.3rem 0;">• Design and implement MLOps platforms using Kubeflow and MLflow</li>
+                                <li style="margin: 0.3rem 0;">• Build CI/CD pipelines with GitLab CI/CD, ArgoCD, and Jenkins</li>
+                                <li style="margin: 0.3rem 0;">• Implement Infrastructure as Code using Terraform and Ansible</li>
+                                <li style="margin: 0.3rem 0;">• Deploy and manage GPU workloads for ML training at scale</li>
+                                <li style="margin: 0.3rem 0;">• Establish monitoring and observability with Prometheus and Grafana</li>
+                                <li style="margin: 0.3rem 0;">• Lead GitOps transformation and DevOps best practices adoption</li>
+                            </ul>
+                            <p style="margin-bottom: 0.5rem;"><strong>Achievements:</strong></p>
+                            <ul style="list-style: none; padding-left: 1rem; color: var(--neon-cyan);">
+                                <li style="margin: 0.3rem 0;">✓ Reduced cloud costs by 35% through resource optimization and auto-scaling</li>
+                                <li style="margin: 0.3rem 0;">✓ Achieved 99.9% uptime SLA across all production services</li>
+                                <li style="margin: 0.3rem 0;">✓ Reduced deployment time from hours to minutes with GitOps</li>
+                                <li style="margin: 0.3rem 0;">✓ Built ML platform serving 10K+ inference requests per day</li>
+                            </ul>
+                            <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--neon-purple); opacity: 0.8;">
+                                <strong>Tech Stack:</strong> Kubernetes, AWS (EKS, EC2, S3, RDS), Terraform, Ansible, ArgoCD, GitLab CI/CD, Jenkins, Helm, Prometheus, Grafana, MLflow, Kubeflow
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Job 2 -->
+                    <div class="timeline-item">
+                        <div class="timeline-date">[2018 - 2020]</div>
+                        <div class="timeline-title">Cloud Infrastructure Engineer</div>
+                        <div class="timeline-company">Technology Company | Buenos Aires, Argentina</div>
+                        <div class="timeline-desc">
+                            <p style="margin-bottom: 0.75rem; color: var(--neon-cyan); font-weight: 600;">► Cloud migration and containerization specialist</p>
+                            <p style="margin-bottom: 0.5rem;"><strong>Key Responsibilities:</strong></p>
+                            <ul style="list-style: none; padding-left: 1rem; margin-bottom: 0.75rem;">
+                                <li style="margin: 0.3rem 0;">• Led AWS cloud migration for legacy monolithic applications</li>
+                                <li style="margin: 0.3rem 0;">• Implemented Docker containerization for microservices architecture</li>
+                                <li style="margin: 0.3rem 0;">• Designed and deployed Kubernetes clusters for production workloads</li>
+                                <li style="margin: 0.3rem 0;">• Built automated CI/CD pipelines with Jenkins and GitLab</li>
+                                <li style="margin: 0.3rem 0;">• Implemented infrastructure monitoring and alerting systems</li>
+                                <li style="margin: 0.3rem 0;">• Provided 24/7 on-call support for critical production systems</li>
+                            </ul>
+                            <p style="margin-bottom: 0.5rem;"><strong>Achievements:</strong></p>
+                            <ul style="list-style: none; padding-left: 1rem; color: var(--neon-cyan);">
+                                <li style="margin: 0.3rem 0;">✓ Migrated 20+ applications to AWS with zero downtime</li>
+                                <li style="margin: 0.3rem 0;">✓ Reduced deployment errors by 80% through automation</li>
+                                <li style="margin: 0.3rem 0;">✓ Obtained AWS Solutions Architect Associate certification</li>
+                            </ul>
+                            <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--neon-purple); opacity: 0.8;">
+                                <strong>Tech Stack:</strong> AWS, Docker, Kubernetes, Jenkins, GitLab, Terraform, Python, Bash, ELK Stack
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Job 3 -->
+                    <div class="timeline-item">
+                        <div class="timeline-date">[2015 - 2018]</div>
+                        <div class="timeline-title">Senior Systems Engineer</div>
+                        <div class="timeline-company">Enterprise Company | Buenos Aires, Argentina</div>
+                        <div class="timeline-desc">
+                            <p style="margin-bottom: 0.75rem; color: var(--neon-cyan); font-weight: 600;">► Infrastructure automation and DevOps transformation lead</p>
+                            <p style="margin-bottom: 0.5rem;"><strong>Key Responsibilities:</strong></p>
+                            <ul style="list-style: none; padding-left: 1rem; margin-bottom: 0.75rem;">
+                                <li style="margin: 0.3rem 0;">• Managed hybrid Linux/Unix infrastructure (100+ servers)</li>
+                                <li style="margin: 0.3rem 0;">• Automated deployment and configuration management with Ansible</li>
+                                <li style="margin: 0.3rem 0;">• Implemented centralized logging and monitoring solutions</li>
+                                <li style="margin: 0.3rem 0;">• Designed and implemented disaster recovery procedures</li>
+                                <li style="margin: 0.3rem 0;">• Managed database infrastructure (MySQL, PostgreSQL, MongoDB)</li>
+                                <li style="margin: 0.3rem 0;">• Collaborated with development teams on application deployment strategies</li>
+                            </ul>
+                            <p style="margin-bottom: 0.5rem;"><strong>Achievements:</strong></p>
+                            <ul style="list-style: none; padding-left: 1rem; color: var(--neon-cyan);">
+                                <li style="margin: 0.3rem 0;">✓ Automated 80% of routine maintenance tasks, saving 20+ hours/week</li>
+                                <li style="margin: 0.3rem 0;">✓ Improved system reliability from 95% to 99.5% uptime</li>
+                                <li style="margin: 0.3rem 0;">✓ Implemented comprehensive backup strategy with RPO < 1 hour</li>
+                            </ul>
+                            <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--neon-purple); opacity: 0.8;">
+                                <strong>Tech Stack:</strong> RHEL, Ubuntu, Ansible, Python, Bash, MySQL, PostgreSQL, MongoDB, Nagios, ELK
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Job 4 -->
+                    <div class="timeline-item">
+                        <div class="timeline-date">[2012 - 2015]</div>
+                        <div class="timeline-title">Unix Systems Administrator ☀️</div>
+                        <div class="timeline-company">Financial Services Company | Buenos Aires, Argentina</div>
+                        <div class="timeline-desc">
+                            <p style="margin-bottom: 0.75rem; color: var(--neon-cyan); font-weight: 600;">► Solaris and Linux systems administration specialist</p>
+                            <p style="margin-bottom: 0.5rem;"><strong>Key Responsibilities:</strong></p>
+                            <ul style="list-style: none; padding-left: 1rem; margin-bottom: 0.75rem;">
+                                <li style="margin: 0.3rem 0;">• Administered 50+ Solaris servers in mission-critical environment</li>
+                                <li style="margin: 0.3rem 0;">• Managed Solaris Zones, ZFS storage, and DTrace performance analysis</li>
+                                <li style="margin: 0.3rem 0;">• Implemented SMF (Service Management Facility) for service control</li>
+                                <li style="margin: 0.3rem 0;">• Performed system performance tuning and capacity planning</li>
+                                <li style="margin: 0.3rem 0;">• Managed Oracle databases on Solaris infrastructure</li>
+                                <li style="margin: 0.3rem 0;">• Developed shell scripts for automation and monitoring</li>
+                                <li style="margin: 0.3rem 0;">• Led migration projects from Solaris to Linux</li>
+                            </ul>
+                            <p style="margin-bottom: 0.5rem;"><strong>Achievements:</strong></p>
+                            <ul style="list-style: none; padding-left: 1rem; color: var(--neon-cyan);">
+                                <li style="margin: 0.3rem 0;">✓ Maintained 99.9% uptime for critical financial systems</li>
+                                <li style="margin: 0.3rem 0;">✓ Designed ZFS-based storage architecture for high availability</li>
+                                <li style="margin: 0.3rem 0;">✓ Successfully migrated 30+ Solaris workloads to RHEL</li>
+                            </ul>
+                            <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--neon-purple); opacity: 0.8;">
+                                <strong>Tech Stack:</strong> Solaris 10/11, ZFS, Zones, DTrace, SMF, RHEL, Oracle, Perl, Shell Scripting, Veritas
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Job 5 -->
+                    <div class="timeline-item">
+                        <div class="timeline-date">[2010 - 2012]</div>
+                        <div class="timeline-title">Junior Systems Administrator</div>
+                        <div class="timeline-company">IT Services Company | Argentina</div>
+                        <div class="timeline-desc">
+                            <p style="margin-bottom: 0.75rem; color: var(--neon-cyan); font-weight: 600;">► First professional role - Learning the craft of systems administration</p>
+                            <p style="margin-bottom: 0.5rem;"><strong>Key Responsibilities:</strong></p>
+                            <ul style="list-style: none; padding-left: 1rem; margin-bottom: 0.75rem;">
+                                <li style="margin: 0.3rem 0;">• Provided technical support for Linux and Unix servers</li>
+                                <li style="margin: 0.3rem 0;">• Assisted with server provisioning and configuration</li>
+                                <li style="margin: 0.3rem 0;">• Monitored system health and performance metrics</li>
+                                <li style="margin: 0.3rem 0;">• Performed backups and disaster recovery testing</li>
+                                <li style="margin: 0.3rem 0;">• Created documentation for system procedures</li>
+                                <li style="margin: 0.3rem 0;">• Learned Solaris administration and Unix fundamentals</li>
+                            </ul>
+                            <p style="margin-bottom: 0.5rem;"><strong>Learning & Growth:</strong></p>
+                            <ul style="list-style: none; padding-left: 1rem; color: var(--neon-cyan);">
+                                <li style="margin: 0.3rem 0;">✓ Gained hands-on experience with Solaris, RHEL, and Ubuntu</li>
+                                <li style="margin: 0.3rem 0;">✓ Developed scripting skills in Bash, Perl, and Python</li>
+                                <li style="margin: 0.3rem 0;">✓ Built strong foundation in Unix/Linux fundamentals</li>
+                            </ul>
+                            <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--neon-purple); opacity: 0.8;">
+                                <strong>Tech Stack:</strong> Solaris, RHEL, Ubuntu, Bash, Perl, Apache, MySQL, Basic Networking
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="timeline-item">
+                        <div class="timeline-date">[2004 - 2012]</div>
+                        <div class="timeline-title">Systems Engineering Degree</div>
+                        <div class="timeline-company">Universidad Tecnológica Nacional, Argentina</div>
+                        <div class="timeline-desc">
+                            <p style="margin-bottom: 0.5rem;">Comprehensive 8-year engineering program covering:</p>
+                            <ul style="list-style: none; padding-left: 1rem; color: var(--text-glow);">
+                                <li style="margin: 0.3rem 0;">• Information Systems Architecture</li>
+                                <li style="margin: 0.3rem 0;">• Software Engineering and Development</li>
+                                <li style="margin: 0.3rem 0;">• Operating Systems and Computer Architecture</li>
+                                <li style="margin: 0.3rem 0;">• Database Management and Design</li>
+                                <li style="margin: 0.3rem 0;">• Networking and Communications</li>
+                                <li style="margin: 0.3rem 0;">• Project Management and Systems Analysis</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certifications -->
+            <div class="content-section">
+                <div>
+                    <span class="prompt">
+                        <span class="prompt-user">gonzalo</span>@<span class="prompt-host">barcelona-devops</span>:<span class="prompt-path">~</span><span class="prompt-symbol">$</span>
+                    </span> grep -r "certification" ./credentials/
+                </div>
+                <ul class="cert-list">
+                    <li class="cert-item">
+                        <div>
+                            <div class="cert-name">Certified Kubernetes Administrator (CKA)</div>
+                            <div class="cert-issuer">The Linux Foundation • Jan 2021</div>
+                        </div>
+                        <div class="cert-badge">☸️</div>
+                    </li>
+                    <li class="cert-item">
+                        <div>
+                            <div class="cert-name">AWS Solutions Architect Associate</div>
+                            <div class="cert-issuer">Amazon Web Services • Mar 2020</div>
+                        </div>
+                        <div class="cert-badge">☁️</div>
+                    </li>
+                    <li class="cert-item">
+                        <div>
+                            <div class="cert-name">Scrum Foundation Professional (SFPC)</div>
+                            <div class="cert-issuer">CertiProf • Jun 2020</div>
+                        </div>
+                        <div class="cert-badge">🎯</div>
+                    </li>
+                    <li class="cert-item">
+                        <div>
+                            <div class="cert-name">Red Hat Delivery Specialist</div>
+                            <div class="cert-issuer">Red Hat • 2020-2022</div>
+                        </div>
+                        <div class="cert-badge">🎩</div>
+                    </li>
+                    <li class="cert-item">
+                        <div>
+                            <div class="cert-name">OpenShift Container Platform</div>
+                            <div class="cert-issuer">Red Hat • 2020-2022</div>
+                        </div>
+                        <div class="cert-badge">🔧</div>
+                    </li>
+                    <li class="cert-item">
+                        <div>
+                            <div class="cert-name">Container Storage Implementation</div>
+                            <div class="cert-issuer">Red Hat • 2020-2022</div>
+                        </div>
+                        <div class="cert-badge">💾</div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Hobbies & Interests -->
+            <div class="content-section">
+                <div>
+                    <span class="prompt">
+                        <span class="prompt-user">gonzalo</span>@<span class="prompt-host">barcelona-devops</span>:<span class="prompt-path">~</span><span class="prompt-symbol">$</span>
+                    </span> cat ./personal/lifestyle.txt
+                </div>
+                <div class="cmd-output">
+                    <div class="skills-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                        <div class="skill-box">
+                            <div class="skill-title">endurance-sports</div>
+                            <ul class="skill-items">
+                                <li>🏃 Running</li>
+                                <li>🚴 Cycling</li>
+                                <li>🏊 Swimming</li>
+                                <li>🏅 Triathlon</li>
+                            </ul>
+                        </div>
+                        <div class="skill-box">
+                            <div class="skill-title">history-enthusiast</div>
+                            <ul class="skill-items">
+                                <li>📚 Historic Books</li>
+                                <li>🗿 Ancient Civilizations</li>
+                                <li>⚔️ Military History</li>
+                                <li>🌍 World History</li>
+                            </ul>
+                        </div>
+                        <div class="skill-box">
+                            <div class="skill-title">philosophy</div>
+                            <ul class="skill-items">
+                                <li>💪 Mind & Body Balance</li>
+                                <li>🎯 Continuous Improvement</li>
+                                <li>📖 Learn from History</li>
+                                <li>🚀 Build the Future</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1.5rem; color: var(--text-glow); font-size: 0.95rem;">
+                        <p>Triathlon teaches persistence. History teaches strategy.</p>
+                        <p>Infrastructure requires both. Every system is a marathon, not a sprint.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div class="content-section">
+                <div>
+                    <span class="prompt">
+                        <span class="prompt-user">gonzalo</span>@<span class="prompt-host">barcelona-devops</span>:<span class="prompt-path">~</span><span class="prompt-symbol">$</span>
+                    </span> curl https://gonzalo.contact/connect
+                </div>
+                <div class="cmd-output">
+                    <div class="contact-links">
+                        <a href="https://www.linkedin.com/in/gonzaloacostapeiro/" target="_blank" class="contact-link">
+                            <span>💼</span> LinkedIn
+                        </a>
+                        <a href="https://github.com/gonzaloacostapeiro" target="_blank" class="contact-link">
+                            <span>💻</span> GitHub
+                        </a>
+                        <a href="mailto:contact@gonzaloacosta.me" class="contact-link">
+                            <span>📧</span> Email
+                        </a>
+                        <a href="#" class="contact-link">
+                            <span>📍</span> Barcelona, Spain
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final Prompt -->
+            <div style="margin-top: 2.5rem;">
+                <span class="prompt">
+                    <span class="prompt-user">gonzalo</span>@<span class="prompt-host">barcelona-devops</span>:<span class="prompt-path">~</span><span class="prompt-symbol">$</span>
+                </span> echo "15 years. From Solaris to Kubernetes. Let's build the future."<span class="cursor"></span>
+            </div>
+            <div class="cmd-output cmd-success" style="margin-top: 0.5rem; font-size: 1.1rem;">
+                ▶ 15 years. From Solaris to Kubernetes. Let's build the future. ◀
+            </div>
+
+            <div style="margin-top: 1.5rem; color: var(--neon-cyan); font-size: 0.85rem; opacity: 0.7;">
+                <p>💡 Expert in: Kubernetes • AWS • Terraform • GitOps • MLOps • SRE</p>
+                <p style="margin-top: 0.3rem;">🚀 Building production infrastructure since Solaris ruled the data center</p>
+            </div>
+        </div>
+
+        <!-- Vim Status Line -->
+        <div class="vim-statusline">
+            <div>
+                <span class="vim-mode">EXPERT</span>
+                <span>gonzalo-infrastructure.md</span>
+            </div>
+            <div>
+                <span>15 YEARS</span>
+                <span style="margin-left: 1.5rem;">BARCELONA</span>
+                <span style="margin-left: 1.5rem;">UTF-8</span>
+            </div>
+        </div>
+
+        <!-- Tmux Status Bar -->
+        <div class="tmux-statusbar">
+            <div class="tmux-windows">
+                <div class="tmux-window active">0:infrastructure*</div>
+                <div class="tmux-window">1:kubernetes</div>
+                <div class="tmux-window">2:cloud</div>
+                <div class="tmux-window">3:mlops</div>
+            </div>
+            <div class="tmux-info">
+                <span>⚡ 15Y Experience</span>
+                <span>📍 Barcelona</span>
+                <span>🏗️ Building @ Scale</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Tmux window switching
+        document.querySelectorAll('.tmux-window').forEach((window) => {
+            window.addEventListener('click', function() {
+                document.querySelectorAll('.tmux-window').forEach(w => w.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

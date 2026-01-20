@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Style - Gonzalo Acosta</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: #0a0e27;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(135deg, #7aa2f7 0%, #ff006e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #a9b1d6;
+            margin-bottom: 3rem;
+            font-size: 1.2rem;
+        }
+
+        .styles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .style-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 3px solid;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .style-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            transition: left 0.5s;
+            opacity: 0.1;
+        }
+
+        .style-card:hover::before {
+            left: 100%;
+        }
+
+        .style-card.tokyonight {
+            border-color: #7aa2f7;
+            background: linear-gradient(135deg, rgba(122, 162, 247, 0.05) 0%, rgba(125, 207, 255, 0.05) 100%);
+        }
+
+        .style-card.tokyonight::before {
+            background: linear-gradient(90deg, transparent, rgba(122, 162, 247, 0.3), transparent);
+        }
+
+        .style-card.synthwave {
+            border-color: #ff006e;
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.05) 0%, rgba(0, 217, 255, 0.05) 100%);
+        }
+
+        .style-card.synthwave::before {
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 110, 0.3), transparent);
+        }
+
+        .style-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .style-card.tokyonight:hover {
+            box-shadow: 0 20px 50px rgba(122, 162, 247, 0.4);
+        }
+
+        .style-card.synthwave:hover {
+            box-shadow: 0 20px 50px rgba(255, 0, 110, 0.4);
+        }
+
+        .style-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-family: 'Orbitron', monospace;
+        }
+
+        .tokyonight .style-title {
+            color: #7aa2f7;
+            text-shadow: 0 0 20px rgba(122, 162, 247, 0.5);
+        }
+
+        .synthwave .style-title {
+            color: #ff006e;
+            text-shadow: 0 0 20px rgba(255, 0, 110, 0.5);
+        }
+
+        .style-description {
+            color: #a9b1d6;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .style-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .style-features li {
+            padding: 0.5rem 0;
+            color: #c0caf5;
+        }
+
+        .style-features li::before {
+            content: '▹ ';
+            font-weight: bold;
+        }
+
+        .tokyonight .style-features li::before {
+            color: #7dcfff;
+        }
+
+        .synthwave .style-features li::before {
+            color: #00d9ff;
+        }
+
+        .color-palette {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .color-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Orbitron', monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-tokyonight {
+            background: linear-gradient(135deg, #7aa2f7 0%, #7dcfff 100%);
+            color: #0a0e27;
+        }
+
+        .btn-tokyonight:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(122, 162, 247, 0.6);
+        }
+
+        .btn-synthwave {
+            background: linear-gradient(135deg, #ff006e 0%, #00d9ff 100%);
+            color: #0a0e27;
+        }
+
+        .btn-synthwave:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 0, 110, 0.6);
+        }
+
+        .preview-img {
+            width: 100%;
+            height: 200px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: #565f89;
+        }
+
+        @media (max-width: 968px) {
+            .styles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CHOOSE YOUR TERMINAL STYLE</h1>
+        <p class="subtitle">Both versions showcase your 15 years of infrastructure mastery</p>
+
+        <div class="styles-grid">
+            <!-- TokyoNight Style -->
+            <div class="style-card tokyonight" onclick="window.location.href='tokyonight.html'">
+                <div class="preview-img">Clean • Professional • Modern</div>
+                <h2 class="style-title">TOKYONIGHT</h2>
+                <p class="style-description">
+                    Elegant dark theme with smooth gradients. Perfect for a clean, professional look that's easy on the eyes.
+                </p>
+
+                <div class="color-palette">
+                    <div class="color-circle" style="background: #1a1b26;"></div>
+                    <div class="color-circle" style="background: #7aa2f7;"></div>
+                    <div class="color-circle" style="background: #7dcfff;"></div>
+                    <div class="color-circle" style="background: #9ece6a;"></div>
+                    <div class="color-circle" style="background: #bb9af7;"></div>
+                </div>
+
+                <ul class="style-features">
+                    <li>Subtle CRT screen effects</li>
+                    <li>Blue/Cyan/Purple palette</li>
+                    <li>Professional & readable</li>
+                    <li>Great for LinkedIn sharing</li>
+                </ul>
+
+                <a href="tokyonight.html" class="btn btn-tokyonight">LAUNCH TOKYONIGHT →</a>
+            </div>
+
+            <!-- Synthwave Style -->
+            <div class="style-card synthwave" onclick="window.location.href='synthwave.html'">
+                <div class="preview-img">Bold • Retro • Eye-Catching</div>
+                <h2 class="style-title">SYNTHWAVE</h2>
+                <p class="style-description">
+                    Bold 80s-inspired neon aesthetic with hot pink and cyan. Maximum impact, unforgettable first impression.
+                </p>
+
+                <div class="color-palette">
+                    <div class="color-circle" style="background: #0a0e27;"></div>
+                    <div class="color-circle" style="background: #ff006e;"></div>
+                    <div class="color-circle" style="background: #00d9ff;"></div>
+                    <div class="color-circle" style="background: #b967ff;"></div>
+                    <div class="color-circle" style="background: #0ff0fc;"></div>
+                </div>
+
+                <ul class="style-features">
+                    <li>Neon glow effects</li>
+                    <li>Pink/Cyan retro vibes</li>
+                    <li>Grid perspective background</li>
+                    <li>Stands out from the crowd</li>
+                </ul>
+
+                <a href="synthwave.html" class="btn btn-synthwave">LAUNCH SYNTHWAVE →</a>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem; color: #565f89;">
+            <p>Both versions feature the same powerful content highlighting your expertise</p>
+            <p style="margin-top: 0.5rem;">Just choose the aesthetic that fits your style!</p>
+        </div>
+    </div>
+</body>
+</html>

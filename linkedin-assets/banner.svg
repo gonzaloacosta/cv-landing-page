@@ -1,0 +1,85 @@
+<svg width="1584" height="396" viewBox="0 0 1584 396" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1b26;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#24283b;stop-opacity:1" />
+    </linearGradient>
+
+    <linearGradient id="badgeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#7aa2f7;stop-opacity:0.15" />
+      <stop offset="100%" style="stop-color:#7dcfff;stop-opacity:0.15" />
+    </linearGradient>
+
+    <filter id="blur">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2" />
+    </filter>
+
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;display=swap');
+
+      text {
+        font-family: 'JetBrains Mono', monospace;
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1584" height="396" fill="url(#bgGradient)"/>
+
+  <!-- Grid pattern -->
+  <g opacity="0.08">
+    <path d="M 0,0 L 0,396 M 50,0 L 50,396 M 100,0 L 100,396 M 150,0 L 150,396 M 200,0 L 200,396 M 250,0 L 250,396 M 300,0 L 300,396 M 350,0 L 350,396 M 400,0 L 400,396 M 450,0 L 450,396 M 500,0 L 500,396 M 550,0 L 550,396 M 600,0 L 600,396 M 650,0 L 650,396 M 700,0 L 700,396 M 750,0 L 750,396 M 800,0 L 800,396 M 850,0 L 850,396 M 900,0 L 900,396 M 950,0 L 950,396 M 1000,0 L 1000,396 M 1050,0 L 1050,396 M 1100,0 L 1100,396 M 1150,0 L 1150,396 M 1200,0 L 1200,396 M 1250,0 L 1250,396 M 1300,0 L 1300,396 M 1350,0 L 1350,396 M 1400,0 L 1400,396 M 1450,0 L 1450,396 M 1500,0 L 1500,396 M 1550,0 L 1550,396" stroke="#7aa2f7" stroke-width="1"/>
+    <path d="M 0,0 L 1584,0 M 0,50 L 1584,50 M 0,100 L 1584,100 M 0,150 L 1584,150 M 0,200 L 1584,200 M 0,250 L 1584,250 M 0,300 L 1584,300 M 0,350 L 1584,350" stroke="#7aa2f7" stroke-width="1"/>
+  </g>
+
+  <!-- Accent circles -->
+  <circle cx="-50" cy="-50" r="200" fill="#7dcfff" opacity="0.08" filter="url(#blur)"/>
+  <circle cx="1484" cy="446" r="150" fill="#bb9af7" opacity="0.08" filter="url(#blur)"/>
+
+  <!-- Name Section -->
+  <text x="80" y="95" font-size="52" font-weight="700" fill="#c0caf5" letter-spacing="-1">GONZALO ACOSTA</text>
+  <text x="80" y="125" font-size="20" font-weight="400" fill="#7dcfff">DevOps Engineer • Cloud Architect • MLOps Specialist</text>
+
+  <!-- Terminal prompt box -->
+  <rect x="1280" y="50" width="240" height="50" rx="6" fill="#1a1b26" fill-opacity="0.6" stroke="#7aa2f7" stroke-opacity="0.3" stroke-width="1"/>
+  <text x="1300" y="81" font-size="14" font-weight="400">
+    <tspan fill="#7dcfff">gonzalo</tspan><tspan fill="#a9b1d6">@</tspan><tspan fill="#bb9af7">barcelona</tspan><tspan fill="#a9b1d6">:</tspan><tspan fill="#7aa2f7">~</tspan><tspan fill="#a9b1d6">$ ▊</tspan>
+  </text>
+
+  <!-- Skill Badge: UNIX -->
+  <g transform="translate(80, 260)">
+    <rect width="180" height="110" rx="8" fill="url(#badgeGradient)" stroke="#e0af68" stroke-width="2"/>
+    <text x="90" y="40" font-size="40" text-anchor="middle">☀️</text>
+    <text x="90" y="70" font-size="22" font-weight="700" fill="#e0af68" text-anchor="middle">UNIX</text>
+    <text x="90" y="90" font-size="13" font-weight="400" fill="#a9b1d6" text-anchor="middle">Solaris • Linux • Systems</text>
+  </g>
+
+  <!-- Skill Badge: SECURITY -->
+  <g transform="translate(280, 260)">
+    <rect width="180" height="110" rx="8" fill="url(#badgeGradient)" stroke="#f7768e" stroke-width="2"/>
+    <text x="90" y="40" font-size="40" text-anchor="middle">🔒</text>
+    <text x="90" y="70" font-size="22" font-weight="700" fill="#f7768e" text-anchor="middle">SECURITY</text>
+    <text x="90" y="90" font-size="13" font-weight="400" fill="#a9b1d6" text-anchor="middle">DevSecOps • Compliance</text>
+  </g>
+
+  <!-- Skill Badge: CLOUD -->
+  <g transform="translate(480, 260)">
+    <rect width="180" height="110" rx="8" fill="url(#badgeGradient)" stroke="#7dcfff" stroke-width="2"/>
+    <text x="90" y="40" font-size="40" text-anchor="middle">☁️</text>
+    <text x="90" y="70" font-size="22" font-weight="700" fill="#7dcfff" text-anchor="middle">CLOUD</text>
+    <text x="90" y="90" font-size="13" font-weight="400" fill="#a9b1d6" text-anchor="middle">AWS • K8s • Infrastructure</text>
+  </g>
+
+  <!-- Status indicators -->
+  <g transform="translate(1150, 350)">
+    <!-- Pulsing dot -->
+    <circle cx="0" cy="-3" r="4" fill="#9ece6a">
+      <animate attributeName="opacity" values="1;0.5;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="15" y="0" font-size="14" font-weight="400" fill="#a9b1d6">Barcelona, Spain</text>
+  </g>
+
+  <g transform="translate(1350, 350)">
+    <text x="0" y="0" font-size="14" font-weight="400" fill="#a9b1d6">10+ Years Experience</text>
+  </g>
+</svg>

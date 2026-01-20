@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Banner - Gonzalo Acosta</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        .banner {
+            width: 1584px;
+            height: 396px;
+            background: linear-gradient(135deg, #1a1b26 0%, #24283b 100%);
+            position: relative;
+            overflow: hidden;
+            font-family: 'JetBrains Mono', monospace;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Geometric background pattern */
+        .bg-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+        }
+
+        .bg-grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(122, 162, 247, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(122, 162, 247, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        /* Accent circles */
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(125, 207, 255, 0.15) 0%, transparent 70%);
+        }
+
+        .circle-1 {
+            width: 400px;
+            height: 400px;
+            top: -200px;
+            left: -100px;
+        }
+
+        .circle-2 {
+            width: 300px;
+            height: 300px;
+            bottom: -150px;
+            right: 100px;
+            background: radial-gradient(circle, rgba(187, 154, 247, 0.15) 0%, transparent 70%);
+        }
+
+        /* Content */
+        .content {
+            position: relative;
+            z-index: 10;
+            padding: 50px 80px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Top section */
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .name-section h1 {
+            margin: 0;
+            font-size: 52px;
+            font-weight: 700;
+            color: #c0caf5;
+            letter-spacing: -1px;
+        }
+
+        .name-section .tagline {
+            margin: 8px 0 0 0;
+            font-size: 20px;
+            color: #7dcfff;
+            font-weight: 400;
+        }
+
+        .terminal-prompt {
+            background: rgba(26, 27, 38, 0.6);
+            border: 1px solid rgba(122, 162, 247, 0.3);
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #9ece6a;
+            backdrop-filter: blur(10px);
+        }
+
+        .terminal-prompt .user {
+            color: #7dcfff;
+        }
+
+        .terminal-prompt .host {
+            color: #bb9af7;
+        }
+
+        .terminal-prompt .path {
+            color: #7aa2f7;
+        }
+
+        /* Skills section */
+        .skills-section {
+            display: flex;
+            gap: 40px;
+            align-items: flex-end;
+        }
+
+        .skill-badge {
+            background: linear-gradient(135deg, rgba(122, 162, 247, 0.15) 0%, rgba(125, 207, 255, 0.15) 100%);
+            border: 2px solid;
+            padding: 16px 28px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+
+        .skill-badge:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-badge.unix {
+            border-color: #e0af68;
+        }
+
+        .skill-badge.security {
+            border-color: #f7768e;
+        }
+
+        .skill-badge.cloud {
+            border-color: #7dcfff;
+        }
+
+        .skill-badge .icon {
+            font-size: 40px;
+            margin-bottom: 8px;
+        }
+
+        .skill-badge .title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .skill-badge.unix .title {
+            color: #e0af68;
+        }
+
+        .skill-badge.security .title {
+            color: #f7768e;
+        }
+
+        .skill-badge.cloud .title {
+            color: #7dcfff;
+        }
+
+        .skill-badge .subtitle {
+            font-size: 13px;
+            color: #a9b1d6;
+            font-weight: 400;
+        }
+
+        /* Location & status */
+        .status-bar {
+            display: flex;
+            gap: 30px;
+            font-size: 14px;
+            color: #a9b1d6;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-item .dot {
+            width: 8px;
+            height: 8px;
+            background: #9ece6a;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Instructions */
+        .instructions {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(26, 27, 38, 0.8);
+            border-radius: 8px;
+            max-width: 800px;
+        }
+
+        .instructions h2 {
+            color: #7aa2f7;
+            margin-top: 0;
+        }
+
+        .instructions ol {
+            color: #a9b1d6;
+            line-height: 1.8;
+        }
+
+        .instructions code {
+            background: #24283b;
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: #7dcfff;
+        }
+
+        button {
+            background: linear-gradient(135deg, #7aa2f7 0%, #7dcfff 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(122, 162, 247, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="banner" id="banner">
+            <!-- Background elements -->
+            <div class="bg-pattern">
+                <div class="bg-grid"></div>
+                <div class="circle circle-1"></div>
+                <div class="circle circle-2"></div>
+            </div>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Top section -->
+                <div class="top-section">
+                    <div class="name-section">
+                        <h1>GONZALO ACOSTA</h1>
+                        <p class="tagline">DevOps Engineer • Cloud Architect • MLOps Specialist</p>
+                    </div>
+                    <div class="terminal-prompt">
+                        <span class="user">gonzalo</span>@<span class="host">barcelona</span>:<span class="path">~</span>$ ▊
+                    </div>
+                </div>
+
+                <!-- Bottom section -->
+                <div class="skills-section">
+                    <!-- Unix Badge -->
+                    <div class="skill-badge unix">
+                        <div class="icon">☀️</div>
+                        <div class="title">UNIX</div>
+                        <div class="subtitle">Solaris • Linux • Systems</div>
+                    </div>
+
+                    <!-- Security Badge -->
+                    <div class="skill-badge security">
+                        <div class="icon">🔒</div>
+                        <div class="title">SECURITY</div>
+                        <div class="subtitle">DevSecOps • Compliance</div>
+                    </div>
+
+                    <!-- Cloud Badge -->
+                    <div class="skill-badge cloud">
+                        <div class="icon">☁️</div>
+                        <div class="title">CLOUD</div>
+                        <div class="subtitle">AWS • K8s • Infrastructure</div>
+                    </div>
+
+                    <!-- Status bar on the right -->
+                    <div style="flex: 1; display: flex; justify-content: flex-end; align-items: flex-end;">
+                        <div class="status-bar">
+                            <div class="status-item">
+                                <div class="dot"></div>
+                                <span>Barcelona, Spain</span>
+                            </div>
+                            <div class="status-item">
+                                <span>10+ Years Experience</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h2>📸 How to Save Your LinkedIn Banner</h2>
+            <ol>
+                <li><strong>Take a screenshot:</strong>
+                    <ul>
+                        <li><strong>macOS:</strong> Press <code>Cmd + Shift + 4</code>, then press <code>Space</code>, click on the banner</li>
+                        <li><strong>Windows:</strong> Use Snipping Tool or <code>Win + Shift + S</code></li>
+                        <li><strong>Linux:</strong> Use screenshot tool or <code>gnome-screenshot -a</code></li>
+                    </ul>
+                </li>
+                <li>Or click the button below to download as PNG (opens in new window, then right-click → Save Image)</li>
+                <li>Upload to LinkedIn:
+                    <ul>
+                        <li>Go to your LinkedIn profile</li>
+                        <li>Click the camera icon on your banner</li>
+                        <li>Upload the screenshot</li>
+                        <li>Adjust position if needed</li>
+                    </ul>
+                </li>
+            </ol>
+            <button onclick="downloadBanner()">📥 Download Banner as PNG</button>
+        </div>
+    </div>
+
+    <script>
+        function downloadBanner() {
+            // This will trigger browser print dialog where user can save as PDF
+            // Or use html2canvas library for true PNG export
+            alert('💡 Best method:\n\n1. Take a screenshot of the banner above\n2. Or use browser "Print to PDF" then convert to PNG\n3. Upload to LinkedIn!\n\nBanner size: 1584x396px (LinkedIn recommended)');
+        }
+
+        // Alternative: Use html2canvas if you want automatic download
+        // Uncomment this and include html2canvas library for automatic PNG download
+        /*
+        async function downloadBanner() {
+            const banner = document.getElementById('banner');
+            const canvas = await html2canvas(banner, {
+                scale: 2,
+                backgroundColor: null
+            });
+
+            const link = document.createElement('a');
+            link.download = 'gonzalo-acosta-linkedin-banner.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+        */
+    </script>
+</body>
+</html>
