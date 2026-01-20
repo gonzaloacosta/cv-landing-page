@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Banner - Synthwave - Gonzalo Acosta</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Synthwave/Outrun Color Palette */
+            --bg-dark: #0a0e27;
+            --bg-darker: #050810;
+            --neon-pink: #ff006e;
+            --neon-pink-bright: #ff1d8e;
+            --neon-cyan: #00d9ff;
+            --neon-cyan-bright: #0ff0fc;
+            --neon-purple: #b967ff;
+            --neon-blue: #00a3ff;
+            --text-primary: #ffffff;
+            --text-glow: #e0f7ff;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #1a1a2e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        .banner {
+            width: 1584px;
+            height: 396px;
+            background: linear-gradient(180deg, var(--bg-darker) 0%, var(--bg-dark) 60%, #1a0a2e 100%);
+            position: relative;
+            overflow: hidden;
+            font-family: 'JetBrains Mono', monospace;
+            box-shadow:
+                0 0 40px rgba(255, 0, 110, 0.3),
+                0 0 80px rgba(0, 217, 255, 0.2);
+        }
+
+        /* Animated grid background */
+        .grid-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background:
+                linear-gradient(180deg, rgba(0, 217, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 217, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            transform: perspective(500px) rotateX(60deg);
+            transform-origin: center bottom;
+            opacity: 0.6;
+        }
+
+        /* Horizon line glow */
+        .horizon {
+            position: absolute;
+            bottom: 100px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--neon-cyan), var(--neon-pink), var(--neon-cyan), transparent);
+            box-shadow:
+                0 0 20px var(--neon-cyan),
+                0 0 40px var(--neon-pink);
+        }
+
+        /* Sun element */
+        .sun {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 100px;
+            background: linear-gradient(180deg,
+                var(--neon-pink) 0%,
+                var(--neon-pink-bright) 20%,
+                #ff9e64 40%,
+                var(--neon-purple) 100%);
+            border-radius: 100px 100px 0 0;
+            opacity: 0.4;
+            box-shadow: 0 0 60px var(--neon-pink);
+        }
+
+        .sun::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--bg-dark);
+        }
+
+        .sun::after {
+            content: '';
+            position: absolute;
+            top: 40%;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--bg-dark);
+        }
+
+        /* Neon accent lines */
+        .neon-line {
+            position: absolute;
+            height: 2px;
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        .neon-line-1 {
+            top: 30px;
+            left: 0;
+            width: 300px;
+            background: linear-gradient(90deg, var(--neon-pink), transparent);
+            color: var(--neon-pink);
+        }
+
+        .neon-line-2 {
+            top: 30px;
+            right: 0;
+            width: 300px;
+            background: linear-gradient(90deg, transparent, var(--neon-cyan));
+            color: var(--neon-cyan);
+        }
+
+        /* Content */
+        .content {
+            position: relative;
+            z-index: 10;
+            padding: 45px 70px;
+            height: 100%;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Top section */
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .name-section h1 {
+            margin: 0;
+            font-size: 52px;
+            font-weight: 900;
+            font-family: 'Orbitron', monospace;
+            color: var(--text-primary);
+            letter-spacing: 4px;
+            text-shadow:
+                0 0 10px var(--neon-pink),
+                0 0 20px var(--neon-pink),
+                0 0 40px var(--neon-pink-bright);
+        }
+
+        .name-section .tagline {
+            margin: 12px 0 0 0;
+            font-size: 18px;
+            color: var(--neon-cyan);
+            font-weight: 600;
+            text-shadow:
+                0 0 10px var(--neon-cyan),
+                0 0 20px var(--neon-cyan);
+            letter-spacing: 2px;
+        }
+
+        .terminal-prompt {
+            background: rgba(10, 14, 39, 0.8);
+            border: 2px solid var(--neon-cyan);
+            padding: 12px 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            color: var(--neon-cyan);
+            box-shadow:
+                0 0 15px rgba(0, 217, 255, 0.5),
+                inset 0 0 20px rgba(0, 217, 255, 0.1);
+        }
+
+        .terminal-prompt .user {
+            color: var(--neon-pink);
+            text-shadow: 0 0 5px var(--neon-pink);
+        }
+
+        .terminal-prompt .host {
+            color: var(--neon-purple);
+            text-shadow: 0 0 5px var(--neon-purple);
+        }
+
+        .terminal-prompt .path {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 5px var(--neon-cyan);
+        }
+
+        /* Bottom section */
+        .bottom-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        /* Skills badges */
+        .skills-row {
+            display: flex;
+            gap: 18px;
+        }
+
+        .skill-badge {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.1) 0%, rgba(0, 217, 255, 0.1) 100%);
+            border: 2px solid;
+            padding: 12px 22px;
+            text-align: center;
+            min-width: 120px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-badge::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .skill-badge.unix {
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 15px rgba(255, 0, 110, 0.4);
+        }
+
+        .skill-badge.security {
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 15px rgba(185, 103, 255, 0.4);
+        }
+
+        .skill-badge.cloud {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.4);
+        }
+
+        .skill-badge.k8s {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 163, 255, 0.4);
+        }
+
+        .skill-badge .icon {
+            font-size: 28px;
+            margin-bottom: 4px;
+        }
+
+        .skill-badge .title {
+            font-size: 16px;
+            font-weight: 700;
+            font-family: 'Orbitron', monospace;
+            margin-bottom: 2px;
+        }
+
+        .skill-badge.unix .title {
+            color: var(--neon-pink);
+            text-shadow: 0 0 5px var(--neon-pink);
+        }
+        .skill-badge.security .title {
+            color: var(--neon-purple);
+            text-shadow: 0 0 5px var(--neon-purple);
+        }
+        .skill-badge.cloud .title {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 5px var(--neon-cyan);
+        }
+        .skill-badge.k8s .title {
+            color: var(--neon-blue);
+            text-shadow: 0 0 5px var(--neon-blue);
+        }
+
+        .skill-badge .subtitle {
+            font-size: 10px;
+            color: var(--text-glow);
+            font-weight: 400;
+            opacity: 0.8;
+        }
+
+        /* Status bar */
+        .status-bar {
+            display: flex;
+            gap: 25px;
+            font-size: 14px;
+            color: var(--text-glow);
+            align-items: center;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-item .dot {
+            width: 10px;
+            height: 10px;
+            background: var(--neon-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--neon-cyan);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+
+        .status-item .years {
+            color: var(--neon-pink);
+            font-weight: 700;
+            font-family: 'Orbitron', monospace;
+            text-shadow: 0 0 5px var(--neon-pink);
+        }
+
+        /* Bottom neon bar */
+        .neon-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg,
+                var(--neon-pink),
+                var(--neon-purple),
+                var(--neon-cyan),
+                var(--neon-blue),
+                var(--neon-cyan),
+                var(--neon-purple),
+                var(--neon-pink));
+            box-shadow:
+                0 0 20px var(--neon-pink),
+                0 -5px 30px rgba(255, 0, 110, 0.5);
+        }
+
+        /* Instructions */
+        .instructions {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(10, 14, 39, 0.95);
+            border: 2px solid var(--neon-cyan);
+            border-radius: 0;
+            max-width: 800px;
+            color: var(--text-glow);
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+        }
+
+        .instructions h2 {
+            color: var(--neon-pink);
+            margin-top: 0;
+            font-family: 'Orbitron', monospace;
+            text-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        .instructions ol {
+            line-height: 1.8;
+        }
+
+        .instructions code {
+            background: rgba(0, 217, 255, 0.1);
+            padding: 2px 6px;
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--neon-pink) 0%, var(--neon-purple) 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 15px;
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 0 20px var(--neon-pink);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 30px var(--neon-pink);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="banner" id="banner">
+            <!-- Background elements -->
+            <div class="grid-bg"></div>
+            <div class="sun"></div>
+            <div class="horizon"></div>
+            <div class="neon-line neon-line-1"></div>
+            <div class="neon-line neon-line-2"></div>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Top section -->
+                <div class="top-section">
+                    <div class="name-section">
+                        <h1>GONZALO ACOSTA</h1>
+                        <p class="tagline">DevOps Engineer | Cloud Architect | MLOps Specialist</p>
+                    </div>
+                    <div class="terminal-prompt">
+                        <span class="user">gonzalo</span>@<span class="host">barcelona</span>:<span class="path">~</span>$_
+                    </div>
+                </div>
+
+                <!-- Bottom section -->
+                <div class="bottom-section">
+                    <!-- Skills badges -->
+                    <div class="skills-row">
+                        <div class="skill-badge unix">
+                            <div class="icon">☀️</div>
+                            <div class="title">UNIX</div>
+                            <div class="subtitle">Solaris | Linux</div>
+                        </div>
+
+                        <div class="skill-badge security">
+                            <div class="icon">🔒</div>
+                            <div class="title">SECURITY</div>
+                            <div class="subtitle">DevSecOps</div>
+                        </div>
+
+                        <div class="skill-badge cloud">
+                            <div class="icon">☁️</div>
+                            <div class="title">CLOUD</div>
+                            <div class="subtitle">AWS | Azure</div>
+                        </div>
+
+                        <div class="skill-badge k8s">
+                            <div class="icon">☸️</div>
+                            <div class="title">K8S</div>
+                            <div class="subtitle">CKA Certified</div>
+                        </div>
+                    </div>
+
+                    <!-- Status bar -->
+                    <div class="status-bar">
+                        <div class="status-item">
+                            <div class="dot"></div>
+                            <span>Barcelona, Spain</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="years">15+</span>
+                            <span>Years Experience</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom neon bar -->
+            <div class="neon-bar"></div>
+        </div>
+
+        <div class="instructions">
+            <h2>How to Save Your LinkedIn Banner (Synthwave)</h2>
+            <ol>
+                <li><strong>Take a screenshot:</strong>
+                    <ul>
+                        <li><strong>macOS:</strong> Press <code>Cmd + Shift + 4</code>, then press <code>Space</code>, click on the banner</li>
+                        <li><strong>Windows:</strong> Use Snipping Tool or <code>Win + Shift + S</code></li>
+                        <li><strong>Linux:</strong> Use screenshot tool or <code>gnome-screenshot -a</code></li>
+                    </ul>
+                </li>
+                <li>Upload to LinkedIn:
+                    <ul>
+                        <li>Go to your LinkedIn profile</li>
+                        <li>Click the camera icon on your banner</li>
+                        <li>Upload the screenshot</li>
+                        <li>Adjust position if needed</li>
+                    </ul>
+                </li>
+            </ol>
+            <p style="color: rgba(224, 247, 255, 0.6);">Banner size: 1584x396px (LinkedIn recommended)</p>
+        </div>
+    </div>
+</body>
+</html>
