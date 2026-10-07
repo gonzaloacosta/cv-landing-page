@@ -39,7 +39,7 @@ I've created a professional LinkedIn banner highlighting your **Unix**, **Securi
 
 ### Step 1: Open the Banner
 ```bash
-cd ~/github/gonzaloacosta/cv-landing-page
+cd ~/github/gonzaloacosta/me
 open linkedin-banner.html
 ```
 
@@ -303,7 +303,7 @@ Update your banner every 6-12 months to keep fresh!
 
 ```bash
 # 1. Open the banner
-cd ~/github/gonzaloacosta/cv-landing-page
+cd ~/github/gonzaloacosta/me
 open linkedin-banner.html
 
 # 2. Screenshot it (Cmd+Shift+4, Space, Click)

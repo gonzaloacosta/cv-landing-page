@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Banner - TokyoNight - Gonzalo Acosta</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* TokyoNight Color Palette */
+            --bg-dark: #1a1b26;
+            --bg-darker: #16161e;
+            --bg-light: #24283b;
+            --fg: #c0caf5;
+            --fg-dark: #a9b1d6;
+            --blue: #7aa2f7;
+            --cyan: #7dcfff;
+            --green: #9ece6a;
+            --red: #f7768e;
+            --yellow: #e0af68;
+            --terminal-border: #3d4760;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+        }
+
+        /* CRT Screen Effects */
+        .crt-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%,
+                rgba(0, 0, 0, 0.25) 50%
+            );
+            background-size: 100% 4px;
+            animation: flicker 0.15s infinite;
+            border-radius: 8px;
+        }
+
+        .crt-overlay::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
+            border-radius: 8px;
+        }
+
+        @keyframes flicker {
+            0% { opacity: 0.97; }
+            50% { opacity: 1; }
+            100% { opacity: 0.97; }
+        }
+
+        .banner {
+            width: 1584px;
+            height: 396px;
+            background: var(--bg-darker);
+            position: relative;
+            overflow: hidden;
+            font-family: 'JetBrains Mono', monospace;
+            border: 2px solid var(--terminal-border);
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Window Header */
+        .window-header {
+            background: var(--bg-light);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--terminal-border);
+        }
+
+        .window-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .window-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .window-btn.close { background: var(--red); }
+        .window-btn.minimize { background: var(--yellow); }
+        .window-btn.maximize { background: var(--green); }
+
+        .window-title {
+            color: var(--fg-dark);
+            font-size: 13px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Terminal Content */
+        .terminal-content {
+            padding: 20px 30px 50px 30px;
+            height: calc(100% - 48px - 50px);
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        /* Boot Sequence - LEFT SIDE */
+        .boot-sequence {
+            color: var(--green);
+            font-size: 12px;
+            text-align: left;
+            line-height: 1.6;
+            flex: 0 0 auto;
+            max-width: 45%;
+        }
+
+        .boot-line {
+            margin: 3px 0;
+            white-space: nowrap;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .cmd-success {
+            color: var(--cyan);
+        }
+
+        /* ASCII Art Name - RIGHT SIDE */
+        .name-section {
+            text-align: right;
+            flex: 0 0 auto;
+            max-width: 50%;
+        }
+
+        .ascii-name {
+            color: var(--cyan);
+            font-size: 13px;
+            line-height: 1.05;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin: 0;
+        }
+
+        .tagline {
+            color: var(--blue);
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .website {
+            color: var(--fg-dark);
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .website a {
+            color: var(--cyan);
+            text-decoration: none;
+        }
+
+        .website a:hover {
+            color: var(--blue);
+        }
+
+        /* Vim Status Line */
+        .vim-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(90deg, #3d59a1 0%, var(--bg-light) 100%);
+            padding: 6px 15px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--fg);
+        }
+
+        .vim-mode {
+            background: var(--green);
+            color: var(--bg-dark);
+            padding: 2px 8px;
+            font-weight: 700;
+            margin-right: 10px;
+        }
+
+        /* Instructions */
+        .instructions {
+            margin-top: 30px;
+            padding: 20px;
+            background: var(--bg-dark);
+            border-radius: 8px;
+            max-width: 800px;
+            color: var(--fg-dark);
+        }
+
+        .instructions h2 {
+            color: var(--blue);
+            margin-top: 0;
+        }
+
+        .instructions code {
+            background: var(--bg-light);
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: var(--cyan);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="banner">
+            <!-- CRT Overlay Effect -->
+            <div class="crt-overlay"></div>
+
+            <!-- Window Header -->
+            <div class="window-header">
+                <div class="window-buttons">
+                    <div class="window-btn close"></div>
+                    <div class="window-btn minimize"></div>
+                    <div class="window-btn maximize"></div>
+                </div>
+                <div class="window-title">gonzalo@barcelona-devops: ~/portfolio</div>
+                <div style="width: 60px;"></div>
+            </div>
+
+            <!-- Terminal Content -->
+            <div class="terminal-content">
+                <div class="boot-sequence">
+                    <div class="boot-line">[  OK  ] Started OpenSSH server daemon.</div>
+                    <div class="boot-line">[  OK  ] Reached target Multi-User System.</div>
+                    <div class="boot-line">[  OK  ] Started Update UTMP about System Runlevel Changes.</div>
+                    <div class="boot-line cmd-success">DevOps Portfolio System loaded successfully.</div>
+                    <div class="boot-line">Welcome to Gonzalo's Terminal Portfolio v1.0</div>
+                </div>
+
+                <div class="name-section">
+                    <pre class="ascii-name">
+ ██████╗  ██████╗ ███╗   ██╗███████╗ █████╗ ██╗      ██████╗ 
+██╔════╝ ██╔═══██╗████╗  ██║╚══███╔╝██╔══██╗██║     ██╔═══██╗
+██║  ███╗██║   ██║██╔██╗ ██║  ███╔╝ ███████║██║     ██║   ██║
+██║   ██║██║   ██║██║╚██╗██║ ███╔╝  ██╔══██║██║     ██║   ██║
+╚██████╔╝╚██████╔╝██║ ╚████║███████╗██║  ██║███████╗╚██████╔╝
+ ╚═════╝  ╚═════╝ ╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝╚══════╝ ╚═════╝ 
+
+ █████╗  ██████╗ ██████╗ ███████╗████████╗ █████╗ 
+██╔══██╗██╔════╝██╔═══██╗██╔════╝╚══██╔══╝██╔══██╗
+███████║██║     ██║   ██║███████╗   ██║   ███████║
+██╔══██║██║     ██║   ██║╚════██║   ██║   ██╔══██║
+██║  ██║╚██████╗╚██████╔╝███████║   ██║   ██║  ██║
+╚═╝  ╚═╝ ╚═════╝ ╚═════╝ ╚══════╝   ╚═╝   ╚═╝  ╚═╝</pre>
+                    <div class="tagline">15 Years Mastering Infrastructure | Unix • Linux • DevOps • Cloud • SRE</div>
+                    <div class="website"><a href="https://gonzaloacosta.me" target="_blank">https://gonzaloacosta.me</a></div>
+                </div>
+            </div>
+
+            <!-- Vim Status Line -->
+            <div class="vim-line">
+                <div>
+                    <span class="vim-mode">NORMAL</span>
+                    <span>gonzalo-portfolio.md</span>
+                </div>
+                <div>
+                    <span>Barcelona, Spain | 15+ Years Experience | utf-8 | ln 1</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h2>📸 How to Save (TokyoNight Banner)</h2>
+            <ol>
+                <li><strong>macOS:</strong> <code>Cmd + Shift + 4</code>, then <code>Space</code>, click banner</li>
+                <li><strong>Windows:</strong> Snipping Tool or <code>Win + Shift + S</code></li>
+                <li>Upload to LinkedIn profile (Camera icon on banner → Upload photo)</li>
+            </ol>
+            <p><strong>Banner size:</strong> 1584x396px (LinkedIn recommended)</p>
+        </div>
+    </div>
+</body>
+</html>

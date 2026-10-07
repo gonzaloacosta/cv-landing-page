@@ -45,12 +45,11 @@ Both themes feature:
 ├── docs/                   # 📚 All documentation
 │   ├── cv/                 # CV and resume materials
 │   ├── linkedin/           # LinkedIn optimization guides
-│   ├── deployment/         # Deployment guides
-│   └── archive/            # Historical notes
+│   └── deployment/         # Deployment guides
 │
-├── linkedin-assets/        # LinkedIn banner materials
-│   ├── banner.html         # HTML version
-│   └── banner.svg          # SVG version
+├── linkedin/               # LinkedIn materials
+│   ├── assets/             # Banner HTML (TokyoNight & Synthwave v2)
+│   └── post/               # Post drafts
 │
 ├── .github/workflows/      # CI/CD automation
 │   └── deploy.yml          # Auto-deploy + cache purge
@@ -100,7 +99,6 @@ Both themes feature:
 - **[LinkedIn Guide](docs/linkedin/)** - Profile optimization tips
 - **[Deployment Guide](docs/deployment/)** - How to deploy this site
   - [GitHub Pages Setup](docs/deployment/github-pages.md)
-  - [Cloudflare Configuration](docs/deployment/cloudflare.md)
 - **[Terraform Guide](terraform/README.md)** - Infrastructure automation
 
 ## 🚢 Deployment
@@ -109,8 +107,8 @@ Both themes feature:
 
 1. **Clone repository**
    ```bash
-   git clone https://github.com/gonzaloacosta/cv-landing-page.git
-   cd cv-landing-page
+   git clone https://github.com/gonzaloacosta/me.git
+   cd me
    ```
 
 2. **Deploy to GitHub Pages**

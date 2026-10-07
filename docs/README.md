@@ -10,12 +10,10 @@ docs/
 ├── cv/                          # CV and resume materials
 │   └── CV-Gonzalo-Acosta.md     # Professional CV in Markdown
 ├── linkedin/                    # LinkedIn optimization
+│   ├── banner-guide.md          # Banner creation guide
 │   └── improvement-tips.md      # Profile improvement guide
-├── deployment/                  # Deployment guides
-│   ├── github-pages.md          # GitHub Pages setup
-│   └── cloudflare.md            # Cloudflare configuration
-└── archive/                     # Historical notes
-    └── job-history-notes.md     # Job history documentation notes
+└── deployment/                  # Deployment guides
+    └── github-pages.md          # GitHub Pages setup
 ```
 
 ## 📚 Documentation Overview
@@ -61,25 +59,7 @@ Step-by-step instructions for deploying the portfolio:
 
 **File**: [github-pages.md](deployment/github-pages.md)
 
-#### Cloudflare Configuration
-- DNS record setup (A, AAAA, CNAME)
-- SSL/TLS configuration (Full mode, TLS 1.2+)
-- Security headers
-- Performance optimization (Brotli, minify, HTTP/3)
-- Page rules (redirects, caching)
-- Terraform automation
-- Troubleshooting guide
-
-**File**: [cloudflare.md](deployment/cloudflare.md)
-
-### Archive ([archive/](archive/))
-
-Historical documentation and development notes:
-- Job history section development notes
-- Old feature documentation
-- Migration notes
-
-**File**: [job-history-notes.md](archive/job-history-notes.md)
+Cloudflare (DNS, SSL/TLS, security headers) is managed as code — see [../terraform/README.md](../terraform/README.md).
 
 ## 🚀 Quick Links
 
@@ -91,11 +71,10 @@ Historical documentation and development notes:
 ### Technical Documentation
 - [📦 Terraform Guide](../terraform/README.md) - Infrastructure as Code
 - [🚀 GitHub Pages Deployment](deployment/github-pages.md) - Hosting setup
-- [☁️ Cloudflare Setup](deployment/cloudflare.md) - CDN and security
 
 ### External Resources
 - [🌐 Live Site](https://gonzaloacosta.me) - Production website
-- [💻 GitHub Repository](https://github.com/gonzaloacosta/cv-landing-page) - Source code
+- [💻 GitHub Repository](https://github.com/gonzaloacosta/me) - Source code
 - [📧 Contact](mailto:contact@gonzaloacosta.me) - Get in touch
 
 ## 📝 Documentation Standards
@@ -125,7 +104,7 @@ All documentation in this project follows these standards:
 
 ### File Naming
 - Use lowercase with hyphens: `deployment-guide.md`
-- Be descriptive: `cloudflare.md` not `cf.md`
+- Be descriptive: `github-pages.md` not `gh.md`
 - Avoid special characters and spaces
 
 ## 🔄 Updating Documentation
@@ -135,7 +114,7 @@ When making changes:
 1. **Update affected documents**
    ```bash
    # Edit the relevant file
-   nano docs/deployment/cloudflare.md
+   nano docs/deployment/github-pages.md
    ```
 
 2. **Keep structure consistent**
@@ -171,10 +150,9 @@ See [../terraform/README.md](../terraform/README.md) for:
 - Performance optimization
 
 ### LinkedIn Assets
-See [../linkedin-assets/](../linkedin-assets/) for:
-- Banner HTML template
-- Banner SVG version
-- Design specifications
+See [../linkedin/](../linkedin/) for:
+- Banner HTML templates (`assets/`)
+- Post drafts (`post/`)
 
 ## 🎯 Documentation Roadmap
 

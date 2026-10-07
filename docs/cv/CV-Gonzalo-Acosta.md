@@ -3,7 +3,7 @@
 
 Barcelona, Catalonia, Spain
 LinkedIn: [linkedin.com/in/gonzaloacostapeiro](https://www.linkedin.com/in/gonzaloacostapeiro/)
-Email: contact@gonzaloacosta.dev
+Email: gonzaloacostapeiro@gmail.com
 
 ---
 

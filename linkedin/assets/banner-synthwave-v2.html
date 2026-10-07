@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Banner - Synthwave - Gonzalo Acosta</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Synthwave Color Palette */
+            --bg-dark: #0a0e27;
+            --bg-darker: #050810;
+            --bg-light: #1a1a3e;
+            --text-primary: #f8f8f2;
+            --text-secondary: #a599e9;
+            --neon-pink: #ff006e;
+            --neon-pink-bright: #ff1a8c;
+            --neon-cyan: #00d9ff;
+            --neon-purple: #b967ff;
+            --neon-green: #39ff14;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        .banner {
+            width: 1584px;
+            height: 396px;
+            background: linear-gradient(180deg, var(--bg-darker) 0%, var(--bg-dark) 60%, #1a0a2e 100%);
+            position: relative;
+            overflow: hidden;
+            font-family: 'JetBrains Mono', monospace;
+            border: 3px solid var(--neon-pink);
+            border-radius: 12px;
+            box-shadow:
+                0 0 30px rgba(255, 0, 110, 0.5),
+                0 0 60px rgba(0, 217, 255, 0.3),
+                inset 0 0 100px rgba(255, 0, 110, 0.1);
+        }
+
+        /* Window Header */
+        .window-header {
+            background: rgba(26, 26, 62, 0.8);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+        }
+
+        .window-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .window-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .window-btn.close {
+            background: var(--neon-pink);
+            box-shadow: 0 0 10px var(--neon-pink);
+        }
+        .window-btn.minimize {
+            background: var(--neon-purple);
+            box-shadow: 0 0 10px var(--neon-purple);
+        }
+        .window-btn.maximize {
+            background: var(--neon-cyan);
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .window-title {
+            color: var(--neon-cyan);
+            font-size: 13px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        /* Terminal Content */
+        .terminal-content {
+            padding: 20px 30px 50px 30px;
+            height: calc(100% - 48px - 50px);
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        /* Boot Sequence - LEFT SIDE */
+        .boot-sequence {
+            color: var(--neon-cyan);
+            font-size: 11px;
+            line-height: 1.6;
+            text-align: left;
+            text-shadow: 0 0 8px var(--neon-cyan);
+            flex: 0 0 auto;
+            max-width: 45%;
+        }
+
+        .boot-line {
+            margin: 3px 0;
+            white-space: nowrap;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .cmd-success {
+            color: var(--neon-pink);
+            text-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        /* ASCII Art Name - RIGHT SIDE */
+        .name-section {
+            text-align: right;
+            flex: 0 0 auto;
+            max-width: 50%;
+        }
+
+        .ascii-name {
+            color: var(--neon-pink);
+            font-size: 16px;
+            line-height: 1.1;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 0px;
+            margin: 0;
+            text-shadow:
+                0 0 5px var(--neon-pink),
+                0 0 10px var(--neon-pink),
+                0 0 15px var(--neon-pink-bright);
+        }
+
+        .tagline {
+            color: var(--neon-cyan);
+            font-size: 14px;
+            margin-top: 8px;
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .website {
+            color: var(--text-primary);
+            font-size: 13px;
+            margin-top: 5px;
+            text-shadow: 0 0 8px var(--neon-cyan);
+        }
+
+        .website a {
+            color: var(--neon-cyan);
+            text-decoration: none;
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .website a:hover {
+            color: var(--neon-pink);
+            text-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        /* Status Line */
+        .status-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(90deg, rgba(255, 0, 110, 0.3), rgba(0, 217, 255, 0.3));
+            border-top: 2px solid var(--neon-pink);
+            padding: 6px 15px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-primary);
+            box-shadow: 0 -5px 20px rgba(255, 0, 110, 0.3);
+        }
+
+        .status-mode {
+            background: var(--neon-pink);
+            color: var(--bg-darker);
+            padding: 2px 8px;
+            font-weight: 700;
+            margin-right: 10px;
+            box-shadow: 0 0 15px var(--neon-pink);
+        }
+
+        /* Instructions */
+        .instructions {
+            margin-top: 30px;
+            padding: 20px;
+            background: var(--bg-dark);
+            border: 2px solid var(--neon-pink);
+            border-radius: 8px;
+            max-width: 800px;
+            color: var(--text-secondary);
+        }
+
+        .instructions h2 {
+            color: var(--neon-pink);
+            margin-top: 0;
+            text-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        .instructions code {
+            background: var(--bg-light);
+            padding: 2px 6px;
+            border-radius: 3px;
+            color: var(--neon-cyan);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="banner">
+            <!-- Window Header -->
+            <div class="window-header">
+                <div class="window-buttons">
+                    <div class="window-btn close"></div>
+                    <div class="window-btn minimize"></div>
+                    <div class="window-btn maximize"></div>
+                </div>
+                <div class="window-title">▶ SYNTHWAVE TERMINAL ▶ GONZALO.ACOSTA ▶ BARCELONA.ESP</div>
+                <div style="width: 60px;"></div>
+            </div>
+
+            <!-- Terminal Content -->
+            <div class="terminal-content">
+                <div class="boot-sequence">
+                    <div class="boot-line">[  OK  ] Initializing Infrastructure Matrix...</div>
+                    <div class="boot-line">[  OK  ] Loading 15 years of Unix/Linux experience...</div>
+                    <div class="boot-line">[  OK  ] Mounting cloud infrastructure modules...</div>
+                    <div class="boot-line">[  OK  ] Starting Kubernetes orchestration engine...</div>
+                    <div class="boot-line cmd-success">&gt;&gt;&gt; SYSTEM READY - Welcome to the Infrastructure Matrix &lt;&lt;&lt;</div>
+                </div>
+
+                <div class="name-section">
+                    <pre class="ascii-name">
+ ██████╗  ██████╗ ███╗   ██╗███████╗ █████╗ ██╗      ██████╗ 
+██╔════╝ ██╔═══██╗████╗  ██║╚══███╔╝██╔══██╗██║     ██╔═══██╗
+██║  ███╗██║   ██║██╔██╗ ██║  ███╔╝ ███████║██║     ██║   ██║
+██║   ██║██║   ██║██║╚██╗██║ ███╔╝  ██╔══██║██║     ██║   ██║
+╚██████╔╝╚██████╔╝██║ ╚████║███████╗██║  ██║███████╗╚██████╔
+ ╚═════╝  ╚═════╝ ╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝╚══════╝ ╚═════╝ 
+
+ █████╗  ██████╗ ██████╗ ███████╗████████╗ █████╗ 
+██╔══██╗██╔════╝██╔═══██╗██╔════╝╚══██╔══╝██╔══██╗
+███████║██║     ██║   ██║███████╗   ██║   ███████║
+██╔══██║██║     ██║   ██║╚════██║   ██║   ██╔══██║
+██║  ██║╚██████╗╚██████╔╝███████║   ██║   ██║  ██║
+╚═╝  ╚═╝ ╚═════╝ ╚═════╝ ╚══════╝   ╚═╝   ╚═╝  ╚═╝</pre>
+                    <div class="tagline">15 Years Mastering Infrastructure | Unix • Linux • DevOps • Cloud • SRE</div>
+                    <div class="website"><a href="https://gonzaloacosta.me" target="_blank">https://gonzaloacosta.me</a></div>
+                </div>
+            </div>
+
+            <!-- Status Line -->
+            <div class="status-line">
+                <div>
+                    <span class="status-mode">READY</span>
+                    <span>gonzalo-infrastructure-matrix.sh</span>
+                </div>
+                <div>
+                    <span>Barcelona, Spain | 15+ Years Experience | SYNTHWAVE MODE</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h2>📸 How to Save (Synthwave Banner)</h2>
+            <ol>
+                <li><strong>macOS:</strong> <code>Cmd + Shift + 4</code>, then <code>Space</code>, click banner</li>
+                <li><strong>Windows:</strong> Snipping Tool or <code>Win + Shift + S</code></li>
+                <li>Upload to LinkedIn profile (Camera icon on banner → Upload photo)</li>
+            </ol>
+            <p><strong>Banner size:</strong> 1584x396px (LinkedIn recommended)</p>
+        </div>
+    </div>
+</body>
+</html>

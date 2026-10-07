@@ -24,7 +24,7 @@ resource "cloudflare_record" "root_a" {
 
   zone_id = data.cloudflare_zone.domain.id
   name    = "@"
-  value   = var.github_pages_ips[count.index]
+  content = var.github_pages_ips[count.index]
   type    = "A"
   ttl     = 1 # Auto (Cloudflare proxy)
   proxied = true
@@ -36,7 +36,7 @@ resource "cloudflare_record" "root_aaaa" {
 
   zone_id = data.cloudflare_zone.domain.id
   name    = "@"
-  value   = var.github_pages_ipv6[count.index]
+  content = var.github_pages_ipv6[count.index]
   type    = "AAAA"
   ttl     = 1 # Auto (Cloudflare proxy)
   proxied = true
@@ -46,7 +46,7 @@ resource "cloudflare_record" "root_aaaa" {
 resource "cloudflare_record" "www" {
   zone_id = data.cloudflare_zone.domain.id
   name    = "www"
-  value   = var.github_username
+  content = var.github_username
   type    = "CNAME"
   ttl     = 1 # Auto (Cloudflare proxy)
   proxied = true
@@ -57,7 +57,7 @@ resource "cloudflare_zone_settings_override" "domain_settings" {
   zone_id = data.cloudflare_zone.domain.id
 
   settings {
-    # SSL
+    # SSL/TLS
     ssl                      = "full"
     always_use_https         = "on"
     automatic_https_rewrites = "on"
@@ -71,19 +71,12 @@ resource "cloudflare_zone_settings_override" "domain_settings" {
 
     # Performance
     brotli                   = "on"
-    minify {
-      css  = "on"
-      js   = "on"
-      html = "on"
-    }
 
-    # HTTP/3
-    http3                    = "on"
-
-    # IPv6
+    # Network
     ipv6                     = "on"
+    zero_rtt                 = "on"
 
-    # Always Online
+    # Availability
     always_online            = "on"
   }
 }
@@ -123,8 +116,22 @@ resource "cloudflare_ruleset" "transform_headers" {
   phase       = "http_response_headers_transform"
 
   rules {
-    action = "rewrite"
+    action      = "rewrite"
+    expression  = "true"
+    description = "Add security headers to all responses"
+    enabled     = true
+
     action_parameters {
+      headers {
+        name      = "Permissions-Policy"
+        operation = "set"
+        value     = "geolocation=(), microphone=(), camera=()"
+      }
+      headers {
+        name      = "Referrer-Policy"
+        operation = "set"
+        value     = "strict-origin-when-cross-origin"
+      }
       headers {
         name      = "X-Content-Type-Options"
         operation = "set"
@@ -140,19 +147,6 @@ resource "cloudflare_ruleset" "transform_headers" {
         operation = "set"
         value     = "1; mode=block"
       }
-      headers {
-        name      = "Referrer-Policy"
-        operation = "set"
-        value     = "strict-origin-when-cross-origin"
-      }
-      headers {
-        name      = "Permissions-Policy"
-        operation = "set"
-        value     = "geolocation=(), microphone=(), camera=()"
-      }
     }
-    expression  = "true"
-    description = "Add security headers to all responses"
-    enabled     = true
   }
 }

@@ -4,7 +4,7 @@
 
 ### Initial Setup
 ```bash
-cd ~/github/gonzaloacosta/cv-landing-page
+cd ~/github/gonzaloacosta/me
 
 # Initialize git repository
 git init
@@ -39,19 +39,19 @@ brew install gh  # macOS
 gh auth login
 
 # Create repo and push
-gh repo create cv-landing-page --public --source=. --remote=origin --push
+gh repo create me --public --source=. --remote=origin --push
 ```
 
 **Option B: Via Web Interface**
 1. Go to https://github.com/new
-2. Repository name: `cv-landing-page`
+2. Repository name: `me`
 3. Set to **Public**
 4. **Don't** initialize with README (you already have files)
 5. Click "Create repository"
 
 Then push your code:
 ```bash
-git remote add origin https://github.com/gonzaloacosta/cv-landing-page.git
+git remote add origin https://github.com/gonzaloacosta/me.git
 git push -u origin main
 ```
 
@@ -60,7 +60,7 @@ git push -u origin main
 ## Step 2: Enable GitHub Pages
 
 ### Via Web Interface
-1. Go to your repo: `https://github.com/gonzaloacosta/cv-landing-page`
+1. Go to your repo: `https://github.com/gonzaloacosta/me`
 2. Click **Settings** (top right)
 3. Scroll to **Pages** (left sidebar)
 4. Under **Source**:
@@ -70,7 +70,7 @@ git push -u origin main
 
 ### Your site will be live at:
 ```
-https://gonzaloacosta.github.io/cv-landing-page/
+https://gonzaloacosta.github.io/me/
 ```
 
 Wait 2-3 minutes for deployment. Check deployment status:
@@ -105,7 +105,7 @@ Wait 2-3 minutes for deployment. Check deployment status:
 ### Domain Recommendations for You
 
 **Top Choice:**
-- **gonzaloacosta.dev** (~$12-15/year)
+- **gonzaloacosta.me** (~$12-15/year)
   - Perfect for developers
   - Professional
   - Good price
@@ -135,9 +135,9 @@ Wait 2-3 minutes for deployment. Check deployment status:
 1. Go to your repo **Settings** → **Pages**
 2. Under **Custom domain**, enter your domain:
    ```
-   gonzaloacosta.dev
+   gonzaloacosta.me
    # or
-   www.gonzaloacosta.dev
+   www.gonzaloacosta.me
    ```
 3. Click **Save**
 4. GitHub will create a `CNAME` file in your repo
@@ -147,7 +147,7 @@ Wait 2-3 minutes for deployment. Check deployment status:
 
 You have two options: **Apex domain** or **www subdomain**
 
-#### Option 1: Apex Domain (gonzaloacosta.dev) - Recommended
+#### Option 1: Apex Domain (gonzaloacosta.me) - Recommended
 
 Add these DNS records at your registrar:
 
@@ -163,7 +163,7 @@ AAAA    @       2606:50c0:8002::153            3600
 AAAA    @       2606:50c0:8003::153            3600
 ```
 
-#### Option 2: WWW Subdomain (www.gonzaloacosta.dev)
+#### Option 2: WWW Subdomain (www.gonzaloacosta.me)
 
 ```
 Type    Name    Value                                   TTL
@@ -178,7 +178,7 @@ Type    Name    Value                                   TTL
 CNAME   www     gonzaloacosta.github.io                 3600
 ```
 
-In GitHub Pages settings, use apex domain (`gonzaloacosta.dev`) - GitHub will automatically redirect www.
+In GitHub Pages settings, use apex domain (`gonzaloacosta.me`) - GitHub will automatically redirect www.
 
 ---
 
@@ -220,7 +220,7 @@ In GitHub Pages settings, use apex domain (`gonzaloacosta.dev`) - GitHub will au
 
 ```bash
 # Check A records
-dig gonzaloacosta.dev +short
+dig gonzaloacosta.me +short
 # Should show GitHub Pages IPs:
 # 185.199.108.153
 # 185.199.109.153
@@ -228,17 +228,17 @@ dig gonzaloacosta.dev +short
 # 185.199.111.153
 
 # Check CNAME (if using www)
-dig www.gonzaloacosta.dev +short
+dig www.gonzaloacosta.me +short
 # Should show: gonzaloacosta.github.io
 
 # Check from different locations
-https://www.whatsmydns.net/#A/gonzaloacosta.dev
+https://www.whatsmydns.net/#A/gonzaloacosta.me
 ```
 
 ### Test Your Site
 
 1. Wait 5-10 minutes after DNS changes
-2. Visit your domain: `https://gonzaloacosta.dev`
+2. Visit your domain: `https://gonzaloacosta.me`
 3. Verify HTTPS is working (green lock icon)
 4. Enable "Enforce HTTPS" in GitHub Pages settings
 
@@ -270,7 +270,7 @@ Already included, but verify these in `<head>`:
 <meta name="keywords" content="DevOps, Cloud Architecture, Kubernetes, MLOps, AI Infrastructure, Barcelona, Solaris, Unix">
 <meta property="og:title" content="Gonzalo Acosta - DevOps Engineer & Cloud Architect">
 <meta property="og:description" content="Terminal-style portfolio showcasing 10+ years of DevOps experience">
-<meta property="og:url" content="https://gonzaloacosta.dev">
+<meta property="og:url" content="https://gonzaloacosta.me">
 <meta property="og:type" content="website">
 ```
 
@@ -281,7 +281,7 @@ Create `robots.txt` in root:
 User-agent: *
 Allow: /
 
-Sitemap: https://gonzaloacosta.dev/sitemap.xml
+Sitemap: https://gonzaloacosta.me/sitemap.xml
 ```
 
 ### D. Create sitemap.xml
@@ -290,7 +290,7 @@ Sitemap: https://gonzaloacosta.dev/sitemap.xml
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://gonzaloacosta.dev</loc>
+    <loc>https://gonzaloacosta.me</loc>
     <lastmod>2026-01-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
@@ -372,7 +372,7 @@ git remote -v
 gh browse --settings
 
 # Check DNS propagation
-dig +short gonzaloacosta.dev
+dig +short gonzaloacosta.me
 ```
 
 ---
@@ -395,7 +395,7 @@ dig +short gonzaloacosta.dev
 ### Regular Updates
 ```bash
 # Monthly or when you update content
-cd ~/github/gonzaloacosta/cv-landing-page
+cd ~/github/gonzaloacosta/me
 git add .
 git commit -m "update: monthly content refresh"
 git push
@@ -412,7 +412,7 @@ git push
 
 1. ✅ Push code to GitHub
 2. ✅ Enable GitHub Pages
-3. ✅ Buy domain (gonzaloacosta.dev recommended)
+3. ✅ Buy domain (gonzaloacosta.me recommended)
 4. ✅ Configure DNS
 5. ✅ Wait for DNS propagation (5 min - 24 hours)
 6. ✅ Enable HTTPS

@@ -8,680 +8,423 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
         :root {
-            /* Synthwave/Outrun Color Palette */
-            --bg-dark: #0a0e27;
-            --bg-darker: #050810;
-            --bg-grid: #0d1117;
+            /* Synthwave at dusk: sunset accents on deep indigo */
+            --bg-deep: #100d1c;
+            --bg: rgba(23, 19, 42, 0.92);
+            --surface: #1f1a35;
+            --border: #352d52;
+            --border-strong: #4d4373;
+            --text: #ece6f7;
+            --text-muted: #b3abcf;
+            --text-faint: #8a82ad;
+            --accent: #f29ac4;
+            --accent-2: #f6b97e;
+            --accent-3: #b8a2f4;
+            --success: #84d4e2;
+            --warn: #f6b97e;
 
-            /* Neon Colors */
-            --neon-pink: #ff006e;
-            --neon-pink-bright: #ff1d8e;
-            --neon-cyan: #00d9ff;
-            --neon-cyan-bright: #0ff0fc;
-            --neon-purple: #b967ff;
-            --neon-blue: #00a3ff;
-
-            /* Text */
-            --text-primary: #ffffff;
-            --text-glow: #e0f7ff;
-
-            /* Accents */
-            --grid-color: #00d9ff;
-            --terminal-border: #ff006e;
+            --prompt-user: #f29ac4;
+            --prompt-host: #b8a2f4;
+            --prompt-path: #84d4e2;
+            --btn-close: #f2917d;
+            --btn-min: #f6b97e;
+            --btn-max: #84d4e2;
+            --statusline: linear-gradient(90deg, rgba(246, 185, 126, 0.16), rgba(242, 154, 196, 0.16) 50%, rgba(184, 162, 244, 0.16));
+            --vim-mode: #f29ac4;
         }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'JetBrains Mono', 'Courier New', monospace;
-            background: var(--bg-darker);
-            color: var(--text-primary);
-            line-height: 1.6;
+            font-size: 0.9375rem;
+            background: var(--bg-deep);
+            color: var(--text);
+            line-height: 1.65;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a:focus-visible, .tmux-window:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        /* Terminal window */
+        .terminal-window {
+            max-width: 1200px;
+            margin: 2.5rem auto;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+            overflow: hidden;
             position: relative;
         }
 
-        /* Animated Grid Background */
-        .grid-background {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background:
-                linear-gradient(0deg, var(--bg-dark) 0%, transparent 100%),
-                linear-gradient(180deg, rgba(0, 217, 255, 0.1) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 217, 255, 0.1) 1px, transparent 1px);
-            background-size: 100% 100%, 50px 50px, 50px 50px;
-            animation: gridMove 20s linear infinite;
-            z-index: -2;
-            perspective: 1000px;
-        }
-
-        @keyframes gridMove {
-            0% { background-position: 0 0, 0 0, 0 0; }
-            100% { background-position: 0 0, 0 50px, 0 50px; }
-        }
-
-        /* Neon glow effects */
-        .neon-glow-pink {
-            text-shadow:
-                0 0 5px var(--neon-pink),
-                0 0 10px var(--neon-pink),
-                0 0 20px var(--neon-pink),
-                0 0 40px var(--neon-pink-bright);
-        }
-
-        .neon-glow-cyan {
-            text-shadow:
-                0 0 5px var(--neon-cyan),
-                0 0 10px var(--neon-cyan),
-                0 0 20px var(--neon-cyan),
-                0 0 40px var(--neon-cyan-bright);
-        }
-
-        .neon-glow-purple {
-            text-shadow:
-                0 0 5px var(--neon-purple),
-                0 0 10px var(--neon-purple),
-                0 0 20px var(--neon-purple);
-        }
-
-        /* Scanlines effect */
-        .scanlines {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(
-                rgba(255, 0, 110, 0.03) 50%,
-                rgba(0, 217, 255, 0.03) 50%
-            );
-            background-size: 100% 4px;
-            pointer-events: none;
-            z-index: 9998;
-            animation: scan 8s linear infinite;
-        }
-
-        @keyframes scan {
-            0% { background-position: 0 0; }
-            100% { background-position: 0 100%; }
-        }
-
-        /* Terminal Window */
-        .terminal-window {
-            max-width: 1400px;
-            margin: 2rem auto;
-            background: rgba(10, 14, 39, 0.85);
-            border: 3px solid var(--neon-pink);
-            box-shadow:
-                0 0 20px var(--neon-pink),
-                0 0 40px rgba(255, 0, 110, 0.5),
-                inset 0 0 60px rgba(255, 0, 110, 0.1);
-            border-radius: 12px;
-            overflow: hidden;
-            backdrop-filter: blur(10px);
-        }
-
-        /* Window Header */
         .window-header {
-            background: linear-gradient(135deg, rgba(255, 0, 110, 0.2) 0%, rgba(0, 217, 255, 0.2) 100%);
-            padding: 0.75rem 1rem;
+            background: var(--surface);
+            padding: 0.7rem 1rem;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            border-bottom: 2px solid var(--neon-cyan);
-            box-shadow: 0 0 15px var(--neon-cyan);
+            border-bottom: 1px solid var(--border);
         }
 
-        .window-buttons {
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .window-btn {
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            box-shadow: 0 0 10px currentColor;
-        }
-
-        .window-btn.close {
-            background: var(--neon-pink);
-            box-shadow: 0 0 10px var(--neon-pink);
-        }
-        .window-btn.minimize {
-            background: var(--neon-purple);
-            box-shadow: 0 0 10px var(--neon-purple);
-        }
-        .window-btn.maximize {
-            background: var(--neon-cyan);
-            box-shadow: 0 0 10px var(--neon-cyan);
-        }
+        .window-buttons { display: flex; gap: 0.5rem; }
+        .window-btn { width: 12px; height: 12px; border-radius: 50%; }
+        .window-btn.close { background: var(--btn-close); }
+        .window-btn.minimize { background: var(--btn-min); }
+        .window-btn.maximize { background: var(--btn-max); }
+        .window-spacer { width: 52px; }
 
         .window-title {
             flex: 1;
             text-align: center;
-            color: var(--neon-cyan);
-            font-size: 0.9rem;
-            font-family: 'Orbitron', monospace;
-            text-shadow: 0 0 10px var(--neon-cyan);
-            letter-spacing: 2px;
+            color: var(--text-faint);
+            font-size: 0.8rem;
         }
 
-        /* Terminal Content */
-        .terminal-content {
-            padding: 2rem;
-            min-height: 80vh;
-        }
+        .terminal-content { padding: clamp(1.25rem, 3.5vw, 2.75rem); }
 
-        /* Boot Sequence */
+        /* Boot sequence: the single page-load moment */
         .boot-sequence {
-            color: var(--neon-cyan);
-            font-size: 0.9rem;
-            margin-bottom: 2rem;
+            color: var(--success);
+            font-size: 0.82rem;
+            margin-bottom: 1.5rem;
         }
 
-        .boot-line {
-            margin: 0.2rem 0;
-            opacity: 0;
-            animation: fadeIn 0.3s forwards;
-        }
-
+        .boot-line { opacity: 0; animation: fadeIn 0.35s ease-out forwards; }
         .boot-line:nth-child(1) { animation-delay: 0.1s; }
-        .boot-line:nth-child(2) { animation-delay: 0.3s; }
-        .boot-line:nth-child(3) { animation-delay: 0.5s; }
-        .boot-line:nth-child(4) { animation-delay: 0.7s; }
-        .boot-line:nth-child(5) { animation-delay: 0.9s; }
+        .boot-line:nth-child(2) { animation-delay: 0.25s; }
+        .boot-line:nth-child(3) { animation-delay: 0.4s; }
+        .boot-line:nth-child(4) { animation-delay: 0.55s; }
+        .boot-line:nth-child(5) { animation-delay: 0.7s; }
 
-        @keyframes fadeIn {
-            to { opacity: 1; }
-        }
+        @keyframes fadeIn { to { opacity: 1; } }
 
-        /* ASCII Art Banner */
+        /* ASCII banner */
         .ascii-banner {
-            color: var(--neon-pink);
-            font-size: 0.7rem;
+            font-size: clamp(0.42rem, 1.05vw, 0.72rem);
             line-height: 1.15;
-            margin: 2rem 0;
+            margin: 2rem 0 2.5rem;
             white-space: pre;
             font-weight: 700;
-            font-family: 'JetBrains Mono', 'Courier New', monospace;
-            letter-spacing: 0;
-            text-shadow:
-                0 0 10px var(--neon-pink),
-                0 0 20px var(--neon-pink),
-                0 0 30px var(--neon-pink-bright);
-            animation: neonPulse 2s ease-in-out infinite alternate;
+            overflow-x: auto;
+            overflow-y: hidden;
+            width: fit-content;
+            max-width: 100%;
         }
 
-        .subtitle-neon {
-            color: var(--neon-cyan);
-            text-shadow:
-                0 0 10px var(--neon-cyan),
-                0 0 20px var(--neon-cyan);
-            animation: neonPulse 3s ease-in-out infinite alternate;
-        }
+        /* Prompt */
+        .prompt { display: inline-block; color: var(--text-faint); }
+        .prompt-user { color: var(--prompt-user); }
+        .prompt-host { color: var(--prompt-host); }
+        .prompt-path { color: var(--prompt-path); }
+        .prompt-symbol { color: var(--text); }
 
-        @keyframes neonPulse {
-            from { opacity: 0.95; }
-            to { opacity: 1; }
-        }
+        /* Sections */
+        .content-section { margin-top: 3.25rem; }
 
-        /* Command Prompt */
-        .prompt {
-            color: var(--neon-cyan);
-            display: inline-block;
-            font-weight: 600;
-        }
-
-        .prompt-user {
-            color: var(--neon-pink);
-            text-shadow: 0 0 5px var(--neon-pink);
-        }
-
-        .prompt-host {
-            color: var(--neon-purple);
-            text-shadow: 0 0 5px var(--neon-purple);
-        }
-
-        .prompt-path {
-            color: var(--neon-cyan);
-            text-shadow: 0 0 5px var(--neon-cyan);
-        }
-
-        .prompt-symbol {
-            color: var(--text-primary);
-        }
-
-        /* Content Sections */
-        .content-section {
-            margin: 2.5rem 0;
-            padding: 1rem 0;
-        }
+        .content-section > div:first-child:not(.section-header) { margin-bottom: 1.25rem; }
 
         .section-header {
-            color: var(--neon-pink);
-            font-size: 1.3rem;
-            margin-bottom: 1.5rem;
-            border-bottom: 2px solid var(--neon-pink);
+            color: var(--accent);
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
             padding-bottom: 0.5rem;
-            font-family: 'Orbitron', monospace;
-            text-shadow: 0 0 10px var(--neon-pink);
-            letter-spacing: 1px;
+            border-bottom: 1px dashed var(--border);
         }
 
-        .section-header::before {
-            content: '▶ ';
-            color: var(--neon-cyan);
-            text-shadow: 0 0 10px var(--neon-cyan);
-        }
+        .section-header::before { content: '# '; color: var(--text-faint); }
 
-        /* Command Output */
         .cmd-output {
-            color: var(--text-glow);
-            margin: 0.5rem 0;
+            color: var(--text-muted);
+            margin: 0.75rem 0;
             padding-left: 1rem;
         }
 
-        .cmd-output strong {
-            color: var(--neon-cyan);
-            text-shadow: 0 0 5px var(--neon-cyan);
-        }
+        .cmd-output > p { max-width: 78ch; }
+        .cmd-output > p:empty { height: 0.8em; }
+        .cmd-output strong { color: var(--text); font-weight: 600; }
+        .cmd-success { color: var(--success); }
 
-        .cmd-success {
-            color: var(--neon-cyan);
-            font-weight: 600;
-            text-shadow: 0 0 5px var(--neon-cyan);
-        }
-
-        /* Stats Display */
+        /* Stats */
         .stats-display {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 1.5rem;
-            margin: 1.5rem 0;
-        }
-
-        .stat-box {
-            background: linear-gradient(135deg, rgba(255, 0, 110, 0.1) 0%, rgba(0, 217, 255, 0.1) 100%);
-            border: 2px solid var(--neon-cyan);
-            padding: 1.5rem;
-            text-align: center;
-            border-radius: 8px;
-            transition: all 0.3s;
-            box-shadow: 0 0 15px rgba(0, 217, 255, 0.3);
-        }
-
-        .stat-box:hover {
-            border-color: var(--neon-pink);
-            transform: translateY(-5px);
-            box-shadow:
-                0 0 20px var(--neon-pink),
-                0 5px 30px rgba(255, 0, 110, 0.5);
-        }
-
-        .stat-value {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--neon-pink);
-            display: block;
-            font-family: 'Orbitron', monospace;
-            text-shadow:
-                0 0 10px var(--neon-pink),
-                0 0 20px var(--neon-pink);
-        }
-
-        .stat-label {
-            color: var(--neon-cyan);
-            font-size: 0.85rem;
-            margin-top: 0.5rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* Skills Grid */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            margin: 1.5rem 0;
-        }
-
-        .skill-box {
-            background: linear-gradient(135deg, rgba(255, 0, 110, 0.05) 0%, rgba(0, 217, 255, 0.05) 100%);
-            border: 2px solid transparent;
-            border-image: linear-gradient(135deg, var(--neon-pink) 0%, var(--neon-cyan) 100%) 1;
-            padding: 1.5rem;
-            border-radius: 0;
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .skill-box::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 0, 110, 0.1), transparent);
-            transition: left 0.5s;
-        }
-
-        .skill-box:hover::before {
-            left: 100%;
-        }
-
-        .skill-box:hover {
-            box-shadow:
-                0 0 20px rgba(255, 0, 110, 0.5),
-                inset 0 0 20px rgba(0, 217, 255, 0.1);
-            transform: translateY(-5px);
-        }
-
-        .skill-title {
-            color: var(--neon-pink);
-            font-weight: 700;
-            margin-bottom: 1rem;
-            font-family: 'Orbitron', monospace;
-            font-size: 1.1rem;
-            text-shadow: 0 0 5px var(--neon-pink);
-        }
-
-        .skill-title::before {
-            content: '$ ';
-            color: var(--neon-cyan);
-            text-shadow: 0 0 5px var(--neon-cyan);
-        }
-
-        .skill-items {
-            list-style: none;
-            padding-left: 1rem;
-        }
-
-        .skill-items li {
-            color: var(--text-glow);
-            margin: 0.5rem 0;
-            position: relative;
-        }
-
-        .skill-items li::before {
-            content: '▹ ';
-            color: var(--neon-cyan);
-            font-weight: bold;
-            position: absolute;
-            left: -1rem;
-        }
-
-        /* Timeline */
-        .timeline-item {
-            margin: 2rem 0;
-            padding-left: 2.5rem;
-            border-left: 3px solid var(--neon-cyan);
-            position: relative;
-            box-shadow: -5px 0 15px rgba(0, 217, 255, 0.2);
-        }
-
-        .timeline-item::before {
-            content: '●';
-            position: absolute;
-            left: -0.7rem;
-            color: var(--neon-pink);
-            font-size: 1.4rem;
-            text-shadow: 0 0 10px var(--neon-pink);
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-        }
-
-        .timeline-date {
-            color: var(--neon-cyan);
-            font-size: 0.95rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .timeline-title {
-            color: var(--neon-pink);
-            font-size: 1.2rem;
-            margin: 0.5rem 0;
-            font-family: 'Orbitron', monospace;
-            text-shadow: 0 0 5px var(--neon-pink);
-        }
-
-        .timeline-company {
-            color: var(--neon-purple);
-            font-size: 1rem;
-            text-shadow: 0 0 5px var(--neon-purple);
-        }
-
-        .timeline-desc {
-            color: var(--text-glow);
-            margin-top: 0.75rem;
-            font-size: 0.95rem;
-            line-height: 1.7;
-        }
-
-        /* Certifications */
-        .cert-list {
-            list-style: none;
-        }
-
-        .cert-item {
-            background: linear-gradient(90deg, rgba(255, 0, 110, 0.1) 0%, transparent 100%);
-            padding: 1rem 1.5rem;
-            margin: 0.75rem 0;
-            border-left: 4px solid var(--neon-cyan);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: all 0.3s;
-            box-shadow: -5px 0 15px rgba(0, 217, 255, 0.1);
-        }
-
-        .cert-item:hover {
-            border-left-color: var(--neon-pink);
-            transform: translateX(10px);
-            box-shadow: -5px 0 20px rgba(255, 0, 110, 0.3);
-        }
-
-        .cert-name {
-            color: var(--text-primary);
-            font-weight: 600;
-        }
-
-        .cert-issuer {
-            color: var(--neon-cyan);
-            font-size: 0.85rem;
-            margin-top: 0.2rem;
-        }
-
-        .cert-badge {
-            color: var(--neon-pink);
-            font-size: 1.5rem;
-            text-shadow: 0 0 10px var(--neon-pink);
-        }
-
-        /* Contact Links */
-        .contact-links {
-            display: flex;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-            margin: 1.5rem 0;
-        }
-
-        .contact-link {
-            color: var(--neon-cyan);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.75rem 1.5rem;
-            border: 2px solid var(--neon-cyan);
-            border-radius: 4px;
-            transition: all 0.3s;
-            font-weight: 600;
-            box-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
-        }
-
-        .contact-link:hover {
-            background: rgba(0, 217, 255, 0.1);
-            border-color: var(--neon-pink);
-            transform: translateY(-3px);
-            box-shadow: 0 0 20px var(--neon-pink);
-            color: var(--neon-pink);
-        }
-
-        /* Cursor */
-        .cursor {
-            display: inline-block;
-            width: 0.6rem;
-            height: 1.2rem;
-            background: var(--neon-cyan);
-            animation: blink 1s infinite;
-            margin-left: 0.3rem;
-            box-shadow: 0 0 5px var(--neon-cyan);
-        }
-
-        @keyframes blink {
-            0%, 49% { opacity: 1; }
-            50%, 100% { opacity: 0; }
-        }
-
-        /* Vim Status Line */
-        .vim-statusline {
-            background: linear-gradient(90deg, rgba(255, 0, 110, 0.3) 0%, rgba(0, 217, 255, 0.3) 100%);
-            color: var(--text-primary);
-            padding: 0.75rem 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.85rem;
-            border-top: 2px solid var(--neon-pink);
-            box-shadow: 0 -5px 20px rgba(255, 0, 110, 0.3);
-        }
-
-        .vim-mode {
-            background: var(--neon-pink);
-            color: var(--bg-dark);
-            padding: 0.2rem 0.75rem;
-            font-weight: 700;
-            margin-right: 1rem;
-            box-shadow: 0 0 10px var(--neon-pink);
-            font-family: 'Orbitron', monospace;
-        }
-
-        /* Tmux Status Bar */
-        .tmux-statusbar {
-            background: var(--bg-darker);
-            color: var(--text-glow);
-            padding: 0.75rem 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-top: 3px solid var(--neon-cyan);
-            font-size: 0.85rem;
-            box-shadow: 0 -5px 20px rgba(0, 217, 255, 0.3);
-        }
-
-        .tmux-windows {
-            display: flex;
             gap: 1rem;
         }
 
-        .tmux-window {
-            padding: 0.4rem 1rem;
-            border-radius: 3px;
-            cursor: pointer;
-            transition: all 0.3s;
-            border: 1px solid transparent;
+        .stat-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.25rem 1rem;
+            text-align: center;
         }
 
-        .tmux-window.active {
-            background: linear-gradient(135deg, var(--neon-pink) 0%, var(--neon-cyan) 100%);
-            color: var(--bg-dark);
+        .stat-value {
+            display: block;
+            font-size: 2rem;
             font-weight: 700;
-            box-shadow: 0 0 15px rgba(255, 0, 110, 0.5);
-            font-family: 'Orbitron', monospace;
+            line-height: 1.15;
+            color: var(--accent-2);
         }
 
-        .tmux-window:not(.active):hover {
-            border-color: var(--neon-cyan);
-            background: rgba(0, 217, 255, 0.1);
+        .stat-label { display: block; color: var(--text-faint); font-size: 0.8rem; margin-top: 0.35rem; }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
         }
 
-        .tmux-info {
+        .skills-grid--compact { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+        .skill-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.1rem 1.25rem;
+            transition: border-color 0.2s ease;
+        }
+
+        .skill-box:hover { border-color: var(--border-strong); }
+
+        .skill-title { color: var(--accent-3); font-weight: 600; margin-bottom: 0.6rem; }
+        .skill-title::before { content: '$ '; color: var(--success); }
+
+        .skill-items { list-style: none; padding-left: 0.25rem; }
+        .skill-items li { color: var(--text-muted); font-size: 0.9rem; margin: 0.3rem 0; padding-left: 1.1em; text-indent: -1.1em; }
+        .skill-items li::before { content: '› '; color: var(--text-faint); }
+
+        /* Timeline */
+        .timeline-item {
+            position: relative;
+            padding: 0 0 2rem 1.75rem;
+            border-left: 1px solid var(--border);
+        }
+
+        .timeline-item:last-child { padding-bottom: 0.25rem; }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -5px;
+            top: 0.45rem;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--accent-2);
+            box-shadow: 0 0 0 4px var(--bg);
+        }
+
+        .timeline-date { color: var(--warn); font-size: 0.8rem; font-weight: 600; }
+        .timeline-title { color: var(--text); font-size: 1.1rem; font-weight: 600; margin: 0.15rem 0; }
+        .timeline-company { color: var(--accent-3); font-size: 0.9rem; }
+
+        .timeline-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-top: 0.6rem;
+            max-width: 78ch;
+        }
+
+        .job-history { margin-top: 1.5rem; }
+        .job-summary { color: var(--success); margin-bottom: 0.75rem; }
+        .job-label { color: var(--text); margin: 0.75rem 0 0.35rem; }
+        .job-list { list-style: none; padding-left: 1rem; }
+        .job-list li { margin: 0.3rem 0; }
+        .job-wins { color: var(--accent); }
+        .job-stack { margin-top: 0.9rem; font-size: 0.8rem; color: var(--text-faint); }
+        .job-stack strong { color: var(--text-muted); }
+
+        /* Certifications */
+        .cert-list { list-style: none; }
+
+        .cert-item {
             display: flex;
-            gap: 1.5rem;
-            color: var(--neon-cyan);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .terminal-window {
-                margin: 0.5rem;
-                border-radius: 0;
-            }
-
-            .terminal-content {
-                padding: 1rem;
-            }
-
-            .ascii-banner {
-                font-size: 0.5rem;
-            }
-
-            .skills-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .contact-links {
-                flex-direction: column;
-            }
-
-            .tmux-info {
-                display: none;
-            }
-        }
-
-        /* Scrollbar styling */
-        ::-webkit-scrollbar {
-            width: 12px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: var(--bg-darker);
-            border-left: 1px solid var(--neon-cyan);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: linear-gradient(180deg, var(--neon-pink) 0%, var(--neon-cyan) 100%);
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--success);
             border-radius: 6px;
-            box-shadow: 0 0 10px var(--neon-cyan);
+            padding: 0.8rem 1rem;
+            margin: 0.6rem 0;
+            transition: border-color 0.2s ease;
         }
 
-        ::-webkit-scrollbar-thumb:hover {
-            background: linear-gradient(180deg, var(--neon-pink-bright) 0%, var(--neon-cyan-bright) 100%);
+        .cert-item:hover { border-left-color: var(--accent); }
+        .cert-name { color: var(--text); font-weight: 500; }
+        .cert-issuer { color: var(--text-faint); font-size: 0.8rem; }
+        .cert-badge { font-size: 1.2rem; }
+
+        .note { margin-top: 1.25rem; color: var(--text-muted); font-size: 0.9rem; max-width: 72ch; }
+
+        /* Contact */
+        .contact-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent);
+            text-decoration: none;
+            padding: 0.55rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
         }
+
+        .contact-link:hover { background: var(--surface); border-color: var(--accent); }
+
+        .final-prompt { margin-top: 3.25rem; }
+        .tips { margin-top: 1.25rem; color: var(--text-faint); font-size: 0.85rem; }
+        .tip { padding-left: 1rem; }
+
+        .cursor {
+            display: inline-block;
+            width: 0.55rem;
+            height: 1.1rem;
+            margin-left: 0.25rem;
+            vertical-align: text-bottom;
+            background: var(--text);
+            animation: blink 1.1s steps(1) infinite;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Vim statusline */
+        .vim-statusline {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0.45rem 1rem;
+            font-size: 0.8rem;
+            background: var(--statusline);
+            color: var(--text);
+        }
+
+        .vim-statusline > div:last-child { display: flex; gap: 1rem; }
+
+        .vim-mode {
+            background: var(--vim-mode);
+            color: var(--bg-deep);
+            padding: 0 0.5rem;
+            font-weight: 700;
+            margin-right: 0.75rem;
+        }
+
+        /* Tmux statusbar */
+        .tmux-statusbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.45rem 1rem;
+            font-size: 0.8rem;
+            background: var(--bg-deep);
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+        }
+
+        .tmux-windows { display: flex; gap: 0.5rem; overflow-x: auto; }
+
+        .tmux-window {
+            padding: 0.15rem 0.7rem;
+            border-radius: 4px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.2s ease;
+        }
+
+        .tmux-window.active { background: var(--accent); color: var(--bg-deep); font-weight: 600; }
+        .tmux-window:not(.active):hover { background: var(--surface); }
+        .tmux-info { display: flex; gap: 1.5rem; color: var(--text-faint); white-space: nowrap; }
+
+        @media (max-width: 768px) {
+            .terminal-window { margin: 0; border-radius: 0; border-left: 0; border-right: 0; }
+            .window-title { font-size: 0.7rem; }
+            .contact-links { flex-direction: column; }
+            .tmux-info { display: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .boot-line { opacity: 1; }
+        }
+
+        ::-webkit-scrollbar { width: 10px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-deep); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
+
+        /* Theme: sunset glow + faint horizon grid behind the window */
+        body {
+            background:
+                radial-gradient(ellipse 90% 55% at 50% 110%, rgba(246, 185, 126, 0.16), rgba(242, 154, 196, 0.07) 45%, transparent 75%),
+                var(--bg-deep);
+            background-attachment: fixed;
+        }
+
+        .grid-background {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 45vh;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                linear-gradient(0deg, rgba(184, 162, 244, 0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(184, 162, 244, 0.07) 1px, transparent 1px);
+            background-size: 56px 56px;
+            -webkit-mask-image: linear-gradient(to top, #000, transparent);
+            mask-image: linear-gradient(to top, #000, transparent);
+        }
+
+        .terminal-window {
+            box-shadow:
+                0 0 0 1px rgba(242, 154, 196, 0.06),
+                0 30px 80px rgba(0, 0, 0, 0.5),
+                0 0 120px rgba(242, 154, 196, 0.06);
+        }
+
+        .window-header {
+            background: linear-gradient(90deg, rgba(246, 185, 126, 0.07), rgba(242, 154, 196, 0.07) 50%, rgba(184, 162, 244, 0.07)), var(--surface);
+        }
+
+        .window-title, .section-header, .stat-value { font-family: 'Orbitron', 'JetBrains Mono', monospace; }
+        .window-title { letter-spacing: 0.08em; }
+        .section-header { letter-spacing: 0.06em; }
+        .section-header::before { content: '▸ '; }
+
+        /* The one loud element: the name, lit like a sunset */
+        .ascii-banner {
+            color: var(--accent);
+            background: linear-gradient(90deg, #f6b97e 0%, #f2917d 30%, #f29ac4 60%, #b8a2f4 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 14px rgba(242, 154, 196, 0.22));
+        }
+
+        .subtitle-neon { -webkit-text-fill-color: var(--text-muted); color: var(--text-muted); }
+
+        .boot-ready { color: var(--accent); }
+        .closing-line { font-size: 1.05rem; margin-top: 0.5rem; }
     </style>
 </head>
 <body>
     <!-- Grid Background -->
     <div class="grid-background"></div>
-
-    <!-- Scanlines -->
-    <div class="scanlines"></div>
 
     <!-- Main Terminal Window -->
     <div class="terminal-window">
@@ -693,7 +436,7 @@
                 <div class="window-btn maximize"></div>
             </div>
             <div class="window-title">▶ SYNTHWAVE TERMINAL ▶ GONZALO.ACOSTA ▶ BARCELONA.ESP</div>
-            <div style="width: 60px;"></div>
+            <div class="window-spacer"></div>
         </div>
 
         <!-- Terminal Content -->
@@ -704,7 +447,7 @@
                 <div class="boot-line">[ OK ] Loading 15 years of Unix/Linux experience...</div>
                 <div class="boot-line">[ OK ] Mounting cloud infrastructure modules...</div>
                 <div class="boot-line">[ OK ] Starting Kubernetes orchestration engine...</div>
-                <div class="boot-line" style="color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink);">>>> SYSTEM READY - Welcome to the Infrastructure Matrix <<<</div>
+                <div class="boot-line boot-ready">>>> SYSTEM READY - Welcome to the Infrastructure Matrix <<<</div>
             </div>
 
             <!-- ASCII Art Banner -->
@@ -925,32 +668,32 @@
                         <span class="prompt-user">gonzalo</span>@<span class="prompt-host">barcelona-devops</span>:<span class="prompt-path">~</span><span class="prompt-symbol">$</span>
                     </span> grep -r "experience" ./jobs/
                 </div>
-                <div class="cmd-output" style="margin-top: 1.5rem;">
+                <div class="cmd-output job-history">
                     <!-- Job 1: Current -->
                     <div class="timeline-item">
                         <div class="timeline-date">[2020 - PRESENT]</div>
                         <div class="timeline-title">DevOps Engineer</div>
                         <div class="timeline-company">Build38 | Barcelona, Spain</div>
                         <div class="timeline-desc">
-                            <p style="margin-bottom: 0.75rem; color: var(--neon-cyan); font-weight: 600;">► Leading cloud infrastructure and MLOps platform initiatives</p>
-                            <p style="margin-bottom: 0.5rem;"><strong>Key Responsibilities:</strong></p>
-                            <ul style="list-style: none; padding-left: 1rem; margin-bottom: 0.75rem;">
-                                <li style="margin: 0.3rem 0;">• Architect and maintain production Kubernetes clusters on AWS and Azure</li>
-                                <li style="margin: 0.3rem 0;">• Design and implement MLOps platforms using Kubeflow and MLflow</li>
-                                <li style="margin: 0.3rem 0;">• Build CI/CD pipelines with GitLab CI/CD, ArgoCD, and Jenkins</li>
-                                <li style="margin: 0.3rem 0;">• Implement Infrastructure as Code using Terraform and Ansible</li>
-                                <li style="margin: 0.3rem 0;">• Deploy and manage GPU workloads for ML training at scale</li>
-                                <li style="margin: 0.3rem 0;">• Establish monitoring and observability with Prometheus and Grafana</li>
-                                <li style="margin: 0.3rem 0;">• Lead GitOps transformation and DevOps best practices adoption</li>
+                            <p class="job-summary">► Leading cloud infrastructure and MLOps platform initiatives</p>
+                            <p class="job-label"><strong>Key Responsibilities:</strong></p>
+                            <ul class="job-list">
+                                <li>• Architect and maintain production Kubernetes clusters on AWS and Azure</li>
+                                <li>• Design and implement MLOps platforms using Kubeflow and MLflow</li>
+                                <li>• Build CI/CD pipelines with GitLab CI/CD, ArgoCD, and Jenkins</li>
+                                <li>• Implement Infrastructure as Code using Terraform and Ansible</li>
+                                <li>• Deploy and manage GPU workloads for ML training at scale</li>
+                                <li>• Establish monitoring and observability with Prometheus and Grafana</li>
+                                <li>• Lead GitOps transformation and DevOps best practices adoption</li>
                             </ul>
-                            <p style="margin-bottom: 0.5rem;"><strong>Achievements:</strong></p>
-                            <ul style="list-style: none; padding-left: 1rem; color: var(--neon-cyan);">
-                                <li style="margin: 0.3rem 0;">✓ Reduced cloud costs by 35% through resource optimization and auto-scaling</li>
-                                <li style="margin: 0.3rem 0;">✓ Achieved 99.9% uptime SLA across all production services</li>
-                                <li style="margin: 0.3rem 0;">✓ Reduced deployment time from hours to minutes with GitOps</li>
-                                <li style="margin: 0.3rem 0;">✓ Built ML platform serving 10K+ inference requests per day</li>
+                            <p class="job-label"><strong>Achievements:</strong></p>
+                            <ul class="job-list job-wins">
+                                <li>✓ Reduced cloud costs by 35% through resource optimization and auto-scaling</li>
+                                <li>✓ Achieved 99.9% uptime SLA across all production services</li>
+                                <li>✓ Reduced deployment time from hours to minutes with GitOps</li>
+                                <li>✓ Built ML platform serving 10K+ inference requests per day</li>
                             </ul>
-                            <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--neon-purple); opacity: 0.8;">
+                            <p class="job-stack">
                                 <strong>Tech Stack:</strong> Kubernetes, AWS (EKS, EC2, S3, RDS), Terraform, Ansible, ArgoCD, GitLab CI/CD, Jenkins, Helm, Prometheus, Grafana, MLflow, Kubeflow
                             </p>
                         </div>
@@ -962,23 +705,23 @@
                         <div class="timeline-title">Cloud Infrastructure Engineer</div>
                         <div class="timeline-company">Technology Company | Buenos Aires, Argentina</div>
                         <div class="timeline-desc">
-                            <p style="margin-bottom: 0.75rem; color: var(--neon-cyan); font-weight: 600;">► Cloud migration and containerization specialist</p>
-                            <p style="margin-bottom: 0.5rem;"><strong>Key Responsibilities:</strong></p>
-                            <ul style="list-style: none; padding-left: 1rem; margin-bottom: 0.75rem;">
-                                <li style="margin: 0.3rem 0;">• Led AWS cloud migration for legacy monolithic applications</li>
-                                <li style="margin: 0.3rem 0;">• Implemented Docker containerization for microservices architecture</li>
-                                <li style="margin: 0.3rem 0;">• Designed and deployed Kubernetes clusters for production workloads</li>
-                                <li style="margin: 0.3rem 0;">• Built automated CI/CD pipelines with Jenkins and GitLab</li>
-                                <li style="margin: 0.3rem 0;">• Implemented infrastructure monitoring and alerting systems</li>
-                                <li style="margin: 0.3rem 0;">• Provided 24/7 on-call support for critical production systems</li>
+                            <p class="job-summary">► Cloud migration and containerization specialist</p>
+                            <p class="job-label"><strong>Key Responsibilities:</strong></p>
+                            <ul class="job-list">
+                                <li>• Led AWS cloud migration for legacy monolithic applications</li>
+                                <li>• Implemented Docker containerization for microservices architecture</li>
+                                <li>• Designed and deployed Kubernetes clusters for production workloads</li>
+                                <li>• Built automated CI/CD pipelines with Jenkins and GitLab</li>
+                                <li>• Implemented infrastructure monitoring and alerting systems</li>
+                                <li>• Provided 24/7 on-call support for critical production systems</li>
                             </ul>
-                            <p style="margin-bottom: 0.5rem;"><strong>Achievements:</strong></p>
-                            <ul style="list-style: none; padding-left: 1rem; color: var(--neon-cyan);">
-                                <li style="margin: 0.3rem 0;">✓ Migrated 20+ applications to AWS with zero downtime</li>
-                                <li style="margin: 0.3rem 0;">✓ Reduced deployment errors by 80% through automation</li>
-                                <li style="margin: 0.3rem 0;">✓ Obtained AWS Solutions Architect Associate certification</li>
+                            <p class="job-label"><strong>Achievements:</strong></p>
+                            <ul class="job-list job-wins">
+                                <li>✓ Migrated 20+ applications to AWS with zero downtime</li>
+                                <li>✓ Reduced deployment errors by 80% through automation</li>
+                                <li>✓ Obtained AWS Solutions Architect Associate certification</li>
                             </ul>
-                            <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--neon-purple); opacity: 0.8;">
+                            <p class="job-stack">
                                 <strong>Tech Stack:</strong> AWS, Docker, Kubernetes, Jenkins, GitLab, Terraform, Python, Bash, ELK Stack
                             </p>
                         </div>
@@ -990,23 +733,23 @@
                         <div class="timeline-title">Senior Systems Engineer</div>
                         <div class="timeline-company">Enterprise Company | Buenos Aires, Argentina</div>
                         <div class="timeline-desc">
-                            <p style="margin-bottom: 0.75rem; color: var(--neon-cyan); font-weight: 600;">► Infrastructure automation and DevOps transformation lead</p>
-                            <p style="margin-bottom: 0.5rem;"><strong>Key Responsibilities:</strong></p>
-                            <ul style="list-style: none; padding-left: 1rem; margin-bottom: 0.75rem;">
-                                <li style="margin: 0.3rem 0;">• Managed hybrid Linux/Unix infrastructure (100+ servers)</li>
-                                <li style="margin: 0.3rem 0;">• Automated deployment and configuration management with Ansible</li>
-                                <li style="margin: 0.3rem 0;">• Implemented centralized logging and monitoring solutions</li>
-                                <li style="margin: 0.3rem 0;">• Designed and implemented disaster recovery procedures</li>
-                                <li style="margin: 0.3rem 0;">• Managed database infrastructure (MySQL, PostgreSQL, MongoDB)</li>
-                                <li style="margin: 0.3rem 0;">• Collaborated with development teams on application deployment strategies</li>
+                            <p class="job-summary">► Infrastructure automation and DevOps transformation lead</p>
+                            <p class="job-label"><strong>Key Responsibilities:</strong></p>
+                            <ul class="job-list">
+                                <li>• Managed hybrid Linux/Unix infrastructure (100+ servers)</li>
+                                <li>• Automated deployment and configuration management with Ansible</li>
+                                <li>• Implemented centralized logging and monitoring solutions</li>
+                                <li>• Designed and implemented disaster recovery procedures</li>
+                                <li>• Managed database infrastructure (MySQL, PostgreSQL, MongoDB)</li>
+                                <li>• Collaborated with development teams on application deployment strategies</li>
                             </ul>
-                            <p style="margin-bottom: 0.5rem;"><strong>Achievements:</strong></p>
-                            <ul style="list-style: none; padding-left: 1rem; color: var(--neon-cyan);">
-                                <li style="margin: 0.3rem 0;">✓ Automated 80% of routine maintenance tasks, saving 20+ hours/week</li>
-                                <li style="margin: 0.3rem 0;">✓ Improved system reliability from 95% to 99.5% uptime</li>
-                                <li style="margin: 0.3rem 0;">✓ Implemented comprehensive backup strategy with RPO < 1 hour</li>
+                            <p class="job-label"><strong>Achievements:</strong></p>
+                            <ul class="job-list job-wins">
+                                <li>✓ Automated 80% of routine maintenance tasks, saving 20+ hours/week</li>
+                                <li>✓ Improved system reliability from 95% to 99.5% uptime</li>
+                                <li>✓ Implemented comprehensive backup strategy with RPO < 1 hour</li>
                             </ul>
-                            <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--neon-purple); opacity: 0.8;">
+                            <p class="job-stack">
                                 <strong>Tech Stack:</strong> RHEL, Ubuntu, Ansible, Python, Bash, MySQL, PostgreSQL, MongoDB, Nagios, ELK
                             </p>
                         </div>
@@ -1018,24 +761,24 @@
                         <div class="timeline-title">Unix Systems Administrator ☀️</div>
                         <div class="timeline-company">Financial Services Company | Buenos Aires, Argentina</div>
                         <div class="timeline-desc">
-                            <p style="margin-bottom: 0.75rem; color: var(--neon-cyan); font-weight: 600;">► Solaris and Linux systems administration specialist</p>
-                            <p style="margin-bottom: 0.5rem;"><strong>Key Responsibilities:</strong></p>
-                            <ul style="list-style: none; padding-left: 1rem; margin-bottom: 0.75rem;">
-                                <li style="margin: 0.3rem 0;">• Administered 50+ Solaris servers in mission-critical environment</li>
-                                <li style="margin: 0.3rem 0;">• Managed Solaris Zones, ZFS storage, and DTrace performance analysis</li>
-                                <li style="margin: 0.3rem 0;">• Implemented SMF (Service Management Facility) for service control</li>
-                                <li style="margin: 0.3rem 0;">• Performed system performance tuning and capacity planning</li>
-                                <li style="margin: 0.3rem 0;">• Managed Oracle databases on Solaris infrastructure</li>
-                                <li style="margin: 0.3rem 0;">• Developed shell scripts for automation and monitoring</li>
-                                <li style="margin: 0.3rem 0;">• Led migration projects from Solaris to Linux</li>
+                            <p class="job-summary">► Solaris and Linux systems administration specialist</p>
+                            <p class="job-label"><strong>Key Responsibilities:</strong></p>
+                            <ul class="job-list">
+                                <li>• Administered 50+ Solaris servers in mission-critical environment</li>
+                                <li>• Managed Solaris Zones, ZFS storage, and DTrace performance analysis</li>
+                                <li>• Implemented SMF (Service Management Facility) for service control</li>
+                                <li>• Performed system performance tuning and capacity planning</li>
+                                <li>• Managed Oracle databases on Solaris infrastructure</li>
+                                <li>• Developed shell scripts for automation and monitoring</li>
+                                <li>• Led migration projects from Solaris to Linux</li>
                             </ul>
-                            <p style="margin-bottom: 0.5rem;"><strong>Achievements:</strong></p>
-                            <ul style="list-style: none; padding-left: 1rem; color: var(--neon-cyan);">
-                                <li style="margin: 0.3rem 0;">✓ Maintained 99.9% uptime for critical financial systems</li>
-                                <li style="margin: 0.3rem 0;">✓ Designed ZFS-based storage architecture for high availability</li>
-                                <li style="margin: 0.3rem 0;">✓ Successfully migrated 30+ Solaris workloads to RHEL</li>
+                            <p class="job-label"><strong>Achievements:</strong></p>
+                            <ul class="job-list job-wins">
+                                <li>✓ Maintained 99.9% uptime for critical financial systems</li>
+                                <li>✓ Designed ZFS-based storage architecture for high availability</li>
+                                <li>✓ Successfully migrated 30+ Solaris workloads to RHEL</li>
                             </ul>
-                            <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--neon-purple); opacity: 0.8;">
+                            <p class="job-stack">
                                 <strong>Tech Stack:</strong> Solaris 10/11, ZFS, Zones, DTrace, SMF, RHEL, Oracle, Perl, Shell Scripting, Veritas
                             </p>
                         </div>
@@ -1047,23 +790,23 @@
                         <div class="timeline-title">Junior Systems Administrator</div>
                         <div class="timeline-company">IT Services Company | Argentina</div>
                         <div class="timeline-desc">
-                            <p style="margin-bottom: 0.75rem; color: var(--neon-cyan); font-weight: 600;">► First professional role - Learning the craft of systems administration</p>
-                            <p style="margin-bottom: 0.5rem;"><strong>Key Responsibilities:</strong></p>
-                            <ul style="list-style: none; padding-left: 1rem; margin-bottom: 0.75rem;">
-                                <li style="margin: 0.3rem 0;">• Provided technical support for Linux and Unix servers</li>
-                                <li style="margin: 0.3rem 0;">• Assisted with server provisioning and configuration</li>
-                                <li style="margin: 0.3rem 0;">• Monitored system health and performance metrics</li>
-                                <li style="margin: 0.3rem 0;">• Performed backups and disaster recovery testing</li>
-                                <li style="margin: 0.3rem 0;">• Created documentation for system procedures</li>
-                                <li style="margin: 0.3rem 0;">• Learned Solaris administration and Unix fundamentals</li>
+                            <p class="job-summary">► First professional role - Learning the craft of systems administration</p>
+                            <p class="job-label"><strong>Key Responsibilities:</strong></p>
+                            <ul class="job-list">
+                                <li>• Provided technical support for Linux and Unix servers</li>
+                                <li>• Assisted with server provisioning and configuration</li>
+                                <li>• Monitored system health and performance metrics</li>
+                                <li>• Performed backups and disaster recovery testing</li>
+                                <li>• Created documentation for system procedures</li>
+                                <li>• Learned Solaris administration and Unix fundamentals</li>
                             </ul>
-                            <p style="margin-bottom: 0.5rem;"><strong>Learning & Growth:</strong></p>
-                            <ul style="list-style: none; padding-left: 1rem; color: var(--neon-cyan);">
-                                <li style="margin: 0.3rem 0;">✓ Gained hands-on experience with Solaris, RHEL, and Ubuntu</li>
-                                <li style="margin: 0.3rem 0;">✓ Developed scripting skills in Bash, Perl, and Python</li>
-                                <li style="margin: 0.3rem 0;">✓ Built strong foundation in Unix/Linux fundamentals</li>
+                            <p class="job-label"><strong>Learning & Growth:</strong></p>
+                            <ul class="job-list job-wins">
+                                <li>✓ Gained hands-on experience with Solaris, RHEL, and Ubuntu</li>
+                                <li>✓ Developed scripting skills in Bash, Perl, and Python</li>
+                                <li>✓ Built strong foundation in Unix/Linux fundamentals</li>
                             </ul>
-                            <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--neon-purple); opacity: 0.8;">
+                            <p class="job-stack">
                                 <strong>Tech Stack:</strong> Solaris, RHEL, Ubuntu, Bash, Perl, Apache, MySQL, Basic Networking
                             </p>
                         </div>
@@ -1075,14 +818,14 @@
                         <div class="timeline-title">Systems Engineering Degree</div>
                         <div class="timeline-company">Universidad Tecnológica Nacional, Argentina</div>
                         <div class="timeline-desc">
-                            <p style="margin-bottom: 0.5rem;">Comprehensive 8-year engineering program covering:</p>
-                            <ul style="list-style: none; padding-left: 1rem; color: var(--text-glow);">
-                                <li style="margin: 0.3rem 0;">• Information Systems Architecture</li>
-                                <li style="margin: 0.3rem 0;">• Software Engineering and Development</li>
-                                <li style="margin: 0.3rem 0;">• Operating Systems and Computer Architecture</li>
-                                <li style="margin: 0.3rem 0;">• Database Management and Design</li>
-                                <li style="margin: 0.3rem 0;">• Networking and Communications</li>
-                                <li style="margin: 0.3rem 0;">• Project Management and Systems Analysis</li>
+                            <p class="job-label">Comprehensive 8-year engineering program covering:</p>
+                            <ul class="job-list">
+                                <li>• Information Systems Architecture</li>
+                                <li>• Software Engineering and Development</li>
+                                <li>• Operating Systems and Computer Architecture</li>
+                                <li>• Database Management and Design</li>
+                                <li>• Networking and Communications</li>
+                                <li>• Project Management and Systems Analysis</li>
                             </ul>
                         </div>
                     </div>
@@ -1150,7 +893,7 @@
                     </span> cat ./personal/lifestyle.txt
                 </div>
                 <div class="cmd-output">
-                    <div class="skills-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                    <div class="skills-grid skills-grid--compact">
                         <div class="skill-box">
                             <div class="skill-title">endurance-sports</div>
                             <ul class="skill-items">
@@ -1179,7 +922,7 @@
                             </ul>
                         </div>
                     </div>
-                    <div style="margin-top: 1.5rem; color: var(--text-glow); font-size: 0.95rem;">
+                    <div class="note">
                         <p>Triathlon teaches persistence. History teaches strategy.</p>
                         <p>Infrastructure requires both. Every system is a marathon, not a sprint.</p>
                     </div>
@@ -1201,6 +944,9 @@
                         <a href="https://github.com/gonzaloacostapeiro" target="_blank" class="contact-link">
                             <span>💻</span> GitHub
                         </a>
+                        <a href="https://x.com/_gonzalo_acosta" target="_blank" class="contact-link">
+                            <span>𝕏</span> X (Twitter)
+                        </a>
                         <a href="mailto:contact@gonzaloacosta.me" class="contact-link">
                             <span>📧</span> Email
                         </a>
@@ -1212,18 +958,18 @@
             </div>
 
             <!-- Final Prompt -->
-            <div style="margin-top: 2.5rem;">
+            <div class="final-prompt">
                 <span class="prompt">
                     <span class="prompt-user">gonzalo</span>@<span class="prompt-host">barcelona-devops</span>:<span class="prompt-path">~</span><span class="prompt-symbol">$</span>
                 </span> echo "15 years. From Solaris to Kubernetes. Let's build the future."<span class="cursor"></span>
             </div>
-            <div class="cmd-output cmd-success" style="margin-top: 0.5rem; font-size: 1.1rem;">
+            <div class="cmd-output cmd-success closing-line">
                 ▶ 15 years. From Solaris to Kubernetes. Let's build the future. ◀
             </div>
 
-            <div style="margin-top: 1.5rem; color: var(--neon-cyan); font-size: 0.85rem; opacity: 0.7;">
+            <div class="tips">
                 <p>💡 Expert in: Kubernetes • AWS • Terraform • GitOps • MLOps • SRE</p>
-                <p style="margin-top: 0.3rem;">🚀 Building production infrastructure since Solaris ruled the data center</p>
+                <p>🚀 Building production infrastructure since Solaris ruled the data center</p>
             </div>
         </div>
 
@@ -1235,8 +981,8 @@
             </div>
             <div>
                 <span>15 YEARS</span>
-                <span style="margin-left: 1.5rem;">BARCELONA</span>
-                <span style="margin-left: 1.5rem;">UTF-8</span>
+                <span>BARCELONA</span>
+                <span>UTF-8</span>
             </div>
         </div>
 

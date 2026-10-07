@@ -3,292 +3,231 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Choose Your Style - Gonzalo Acosta</title>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <title>Gonzalo Acosta · Infrastructure Engineer</title>
+    <meta name="description" content="Gonzalo Acosta, infrastructure engineer in Barcelona. Kubernetes, AWS, Terraform, MLOps.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #13121c;
+            --text: #e4e2ee;
+            --text-muted: #a5a2b8;
+            --text-faint: #7a778f;
+            --border: #2c2a3d;
+
+            /* TokyoNight */
+            --tn-bg: #1a1b26;
+            --tn-surface: #1f2335;
+            --tn-blue: #7aa2f7;
+            --tn-cyan: #7dcfff;
+            --tn-magenta: #bb9af7;
+            --tn-green: #9ece6a;
+
+            /* Synthwave (dusk) */
+            --sw-bg: #17132a;
+            --sw-surface: #1f1a35;
+            --sw-amber: #f6b97e;
+            --sw-coral: #f2917d;
+            --sw-rose: #f29ac4;
+            --sw-violet: #b8a2f4;
+            --sw-cyan: #84d4e2;
         }
 
         body {
-            font-family: 'JetBrains Mono', monospace;
-            background: #0a0e27;
-            color: #fff;
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            background: var(--bg);
+            color: var(--text);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 2rem;
+            padding: clamp(1.5rem, 5vw, 4rem) 1rem;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
         }
 
-        .container {
-            max-width: 1200px;
-            width: 100%;
-        }
+        .container { width: 100%; max-width: 980px; }
+
+        header { margin-bottom: 2.75rem; }
+
+        .prompt { color: var(--text-faint); font-size: 0.85rem; }
+        .prompt .user { color: var(--tn-cyan); }
+        .prompt .host { color: var(--sw-violet); }
 
         h1 {
-            text-align: center;
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            font-family: 'Orbitron', monospace;
-            background: linear-gradient(135deg, #7aa2f7 0%, #ff006e 100%);
+            font-size: clamp(2rem, 6vw, 3.25rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin: 0.5rem 0 0.75rem;
+        }
+
+        .lede { color: var(--text-muted); max-width: 60ch; }
+
+        .themes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .theme {
+            display: flex;
+            flex-direction: column;
+            color: inherit;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .theme:hover { transform: translateY(-3px); }
+        .theme--tokyonight:hover, .theme--tokyonight:focus-visible { border-color: var(--tn-blue); }
+        .theme--synthwave:hover, .theme--synthwave:focus-visible { border-color: var(--sw-rose); }
+        .theme:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+        /* Mini terminal preview rendered in each theme's own palette */
+        .preview {
+            padding: 1.25rem 1.25rem 1.5rem;
+            font-size: 0.78rem;
+            line-height: 1.7;
+            min-height: 190px;
+        }
+
+        .preview-dots { display: flex; gap: 6px; margin-bottom: 1rem; }
+        .preview-dots span { width: 9px; height: 9px; border-radius: 50%; }
+
+        .preview-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 0.6rem 0 0.4rem;
+            width: fit-content;
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .subtitle {
-            text-align: center;
-            color: #a9b1d6;
-            margin-bottom: 3rem;
-            font-size: 1.2rem;
+        .theme--tokyonight .preview { background: var(--tn-bg); color: #a9b1d6; }
+        .theme--tokyonight .preview-dots span:nth-child(1) { background: #f7768e; }
+        .theme--tokyonight .preview-dots span:nth-child(2) { background: #e0af68; }
+        .theme--tokyonight .preview-dots span:nth-child(3) { background: var(--tn-green); }
+        .theme--tokyonight .u { color: var(--tn-cyan); }
+        .theme--tokyonight .h { color: var(--tn-magenta); }
+        .theme--tokyonight .ok { color: var(--tn-green); }
+        .theme--tokyonight .preview-name { background-image: linear-gradient(90deg, var(--tn-blue), var(--tn-cyan) 45%, var(--tn-magenta)); }
+
+        .theme--synthwave .preview {
+            background:
+                radial-gradient(ellipse 120% 70% at 50% 130%, rgba(246, 185, 126, 0.18), transparent 70%),
+                var(--sw-bg);
+            color: #b3abcf;
+        }
+        .theme--synthwave .preview-dots span:nth-child(1) { background: var(--sw-coral); }
+        .theme--synthwave .preview-dots span:nth-child(2) { background: var(--sw-amber); }
+        .theme--synthwave .preview-dots span:nth-child(3) { background: var(--sw-cyan); }
+        .theme--synthwave .u { color: var(--sw-rose); }
+        .theme--synthwave .h { color: var(--sw-violet); }
+        .theme--synthwave .ok { color: var(--sw-cyan); }
+        .theme--synthwave .preview-name {
+            font-family: 'Orbitron', 'JetBrains Mono', monospace;
+            letter-spacing: 0.02em;
+            background-image: linear-gradient(90deg, var(--sw-amber), var(--sw-coral) 30%, var(--sw-rose) 60%, var(--sw-violet));
         }
 
-        .styles-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .style-card {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 16px;
-            padding: 2rem;
-            border: 3px solid;
-            transition: all 0.3s;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .style-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            transition: left 0.5s;
-            opacity: 0.1;
-        }
-
-        .style-card:hover::before {
-            left: 100%;
-        }
-
-        .style-card.tokyonight {
-            border-color: #7aa2f7;
-            background: linear-gradient(135deg, rgba(122, 162, 247, 0.05) 0%, rgba(125, 207, 255, 0.05) 100%);
-        }
-
-        .style-card.tokyonight::before {
-            background: linear-gradient(90deg, transparent, rgba(122, 162, 247, 0.3), transparent);
-        }
-
-        .style-card.synthwave {
-            border-color: #ff006e;
-            background: linear-gradient(135deg, rgba(255, 0, 110, 0.05) 0%, rgba(0, 217, 255, 0.05) 100%);
-        }
-
-        .style-card.synthwave::before {
-            background: linear-gradient(90deg, transparent, rgba(255, 0, 110, 0.3), transparent);
-        }
-
-        .style-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-        }
-
-        .style-card.tokyonight:hover {
-            box-shadow: 0 20px 50px rgba(122, 162, 247, 0.4);
-        }
-
-        .style-card.synthwave:hover {
-            box-shadow: 0 20px 50px rgba(255, 0, 110, 0.4);
-        }
-
-        .style-title {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-            font-family: 'Orbitron', monospace;
-        }
-
-        .tokyonight .style-title {
-            color: #7aa2f7;
-            text-shadow: 0 0 20px rgba(122, 162, 247, 0.5);
-        }
-
-        .synthwave .style-title {
-            color: #ff006e;
-            text-shadow: 0 0 20px rgba(255, 0, 110, 0.5);
-        }
-
-        .style-description {
-            color: #a9b1d6;
-            margin-bottom: 1.5rem;
-            line-height: 1.6;
-        }
-
-        .style-features {
-            list-style: none;
-            margin-bottom: 2rem;
-        }
-
-        .style-features li {
-            padding: 0.5rem 0;
-            color: #c0caf5;
-        }
-
-        .style-features li::before {
-            content: '▹ ';
-            font-weight: bold;
-        }
-
-        .tokyonight .style-features li::before {
-            color: #7dcfff;
-        }
-
-        .synthwave .style-features li::before {
-            color: #00d9ff;
-        }
-
-        .color-palette {
+        .info {
+            flex: 1;
             display: flex;
-            gap: 0.5rem;
-            margin-bottom: 1.5rem;
+            flex-direction: column;
+            gap: 0.6rem;
+            padding: 1.25rem;
+            background: #191826;
+            border-top: 1px solid var(--border);
         }
 
-        .color-circle {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            border: 2px solid rgba(255, 255, 255, 0.3);
+        .info h2 { font-size: 1.05rem; font-weight: 700; }
+        .info p { color: var(--text-muted); font-size: 0.88rem; }
+
+        .open {
+            margin-top: auto;
+            padding-top: 0.5rem;
+            font-size: 0.88rem;
+            font-weight: 500;
         }
 
-        .btn {
-            display: block;
-            width: 100%;
-            padding: 1rem 2rem;
-            border: none;
-            border-radius: 8px;
-            font-family: 'Orbitron', monospace;
-            font-size: 1.1rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-decoration: none;
-            text-align: center;
-        }
+        .theme--tokyonight .open { color: var(--tn-blue); }
+        .theme--synthwave .open { color: var(--sw-rose); }
 
-        .btn-tokyonight {
-            background: linear-gradient(135deg, #7aa2f7 0%, #7dcfff 100%);
-            color: #0a0e27;
-        }
-
-        .btn-tokyonight:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 30px rgba(122, 162, 247, 0.6);
-        }
-
-        .btn-synthwave {
-            background: linear-gradient(135deg, #ff006e 0%, #00d9ff 100%);
-            color: #0a0e27;
-        }
-
-        .btn-synthwave:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 30px rgba(255, 0, 110, 0.6);
-        }
-
-        .preview-img {
-            width: 100%;
-            height: 200px;
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 8px;
-            margin-bottom: 1.5rem;
+        footer {
+            margin-top: 2.5rem;
+            color: var(--text-faint);
+            font-size: 0.82rem;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.9rem;
-            color: #565f89;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.5rem;
         }
 
-        @media (max-width: 968px) {
-            .styles-grid {
-                grid-template-columns: 1fr;
-            }
+        footer a { color: var(--text-muted); text-decoration: none; }
+        footer a:hover { color: var(--text); }
+        footer a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
-            h1 {
-                font-size: 2rem;
-            }
+        @media (prefers-reduced-motion: reduce) {
+            .theme { transition: none; }
+            .theme:hover { transform: none; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>CHOOSE YOUR TERMINAL STYLE</h1>
-        <p class="subtitle">Both versions showcase your 15 years of infrastructure mastery</p>
+    <main class="container">
+        <header>
+            <p class="prompt"><span class="user">gonzalo</span>@<span class="host">barcelona-devops</span>:~$ whoami</p>
+            <h1>Gonzalo Acosta</h1>
+            <p class="lede">
+                Infrastructure engineer in Barcelona with 15 years in production systems,
+                from Solaris to Kubernetes. Same portfolio, two terminal themes. Pick one.
+            </p>
+        </header>
 
-        <div class="styles-grid">
-            <!-- TokyoNight Style -->
-            <div class="style-card tokyonight" onclick="window.location.href='tokyonight.html'">
-                <div class="preview-img">Clean • Professional • Modern</div>
-                <h2 class="style-title">TOKYONIGHT</h2>
-                <p class="style-description">
-                    Elegant dark theme with smooth gradients. Perfect for a clean, professional look that's easy on the eyes.
-                </p>
-
-                <div class="color-palette">
-                    <div class="color-circle" style="background: #1a1b26;"></div>
-                    <div class="color-circle" style="background: #7aa2f7;"></div>
-                    <div class="color-circle" style="background: #7dcfff;"></div>
-                    <div class="color-circle" style="background: #9ece6a;"></div>
-                    <div class="color-circle" style="background: #bb9af7;"></div>
+        <div class="themes">
+            <a href="tokyonight.html" class="theme theme--tokyonight">
+                <div class="preview" aria-hidden="true">
+                    <div class="preview-dots"><span></span><span></span><span></span></div>
+                    <div><span class="ok">[ OK ]</span> Reached target Multi-User System.</div>
+                    <div><span class="u">gonzalo</span>@<span class="h">barcelona-devops</span>:~$ whoami</div>
+                    <div class="preview-name">GONZALO ACOSTA</div>
+                    <div>Kubernetes · AWS · Terraform · MLOps</div>
                 </div>
-
-                <ul class="style-features">
-                    <li>Subtle CRT screen effects</li>
-                    <li>Blue/Cyan/Purple palette</li>
-                    <li>Professional & readable</li>
-                    <li>Great for LinkedIn sharing</li>
-                </ul>
-
-                <a href="tokyonight.html" class="btn btn-tokyonight">LAUNCH TOKYONIGHT →</a>
-            </div>
-
-            <!-- Synthwave Style -->
-            <div class="style-card synthwave" onclick="window.location.href='synthwave.html'">
-                <div class="preview-img">Bold • Retro • Eye-Catching</div>
-                <h2 class="style-title">SYNTHWAVE</h2>
-                <p class="style-description">
-                    Bold 80s-inspired neon aesthetic with hot pink and cyan. Maximum impact, unforgettable first impression.
-                </p>
-
-                <div class="color-palette">
-                    <div class="color-circle" style="background: #0a0e27;"></div>
-                    <div class="color-circle" style="background: #ff006e;"></div>
-                    <div class="color-circle" style="background: #00d9ff;"></div>
-                    <div class="color-circle" style="background: #b967ff;"></div>
-                    <div class="color-circle" style="background: #0ff0fc;"></div>
+                <div class="info">
+                    <h2>TokyoNight</h2>
+                    <p>Cool blues and violets from the Neovim theme. Calm and easy to read for long sessions.</p>
+                    <span class="open">Open TokyoNight</span>
                 </div>
+            </a>
 
-                <ul class="style-features">
-                    <li>Neon glow effects</li>
-                    <li>Pink/Cyan retro vibes</li>
-                    <li>Grid perspective background</li>
-                    <li>Stands out from the crowd</li>
-                </ul>
-
-                <a href="synthwave.html" class="btn btn-synthwave">LAUNCH SYNTHWAVE →</a>
-            </div>
+            <a href="synthwave.html" class="theme theme--synthwave">
+                <div class="preview" aria-hidden="true">
+                    <div class="preview-dots"><span></span><span></span><span></span></div>
+                    <div><span class="ok">[ OK ]</span> Mounting cloud infrastructure modules...</div>
+                    <div><span class="u">gonzalo</span>@<span class="h">barcelona-devops</span>:~$ whoami</div>
+                    <div class="preview-name">GONZALO ACOSTA</div>
+                    <div>Kubernetes · AWS · Terraform · MLOps</div>
+                </div>
+                <div class="info">
+                    <h2>Synthwave</h2>
+                    <p>An 80s outrun palette at dusk: amber, rose and violet on deep indigo.</p>
+                    <span class="open">Open Synthwave</span>
+                </div>
+            </a>
         </div>
 
-        <div style="text-align: center; margin-top: 3rem; color: #565f89;">
-            <p>Both versions feature the same powerful content highlighting your expertise</p>
-            <p style="margin-top: 0.5rem;">Just choose the aesthetic that fits your style!</p>
-        </div>
-    </div>
+        <footer>
+            <a href="https://www.linkedin.com/in/gonzaloacostapeiro/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/gonzaloacostapeiro" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://x.com/_gonzalo_acosta" target="_blank" rel="noopener">X</a>
+            <a href="mailto:contact@gonzaloacosta.me">contact@gonzaloacosta.me</a>
+        </footer>
+    </main>
 </body>
 </html>

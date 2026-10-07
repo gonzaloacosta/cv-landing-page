@@ -7,9 +7,13 @@ Infrastructure as Code for deploying gonzaloacosta.me on Cloudflare with GitHub 
 1. **Cloudflare Account**
    - Domain `gonzaloacosta.me` added to Cloudflare
    - API Token with permissions:
-     - Zone.DNS (Edit)
-     - Zone.Zone Settings (Edit)
-     - Zone.Zone (Read)
+     - Zone → DNS (Edit)
+     - Zone → Zone Settings (Edit)
+     - Zone → Zone (Read)
+     - Zone → Page Rules (Edit)
+     - Account → Account Rulesets (Edit)
+     - Account → Account Settings (Read)
+   - **See [CLOUDFLARE-TOKEN-SETUP.md](CLOUDFLARE-TOKEN-SETUP.md) for detailed instructions**
 
 2. **Terraform Installed**
    ```bash
@@ -18,7 +22,7 @@ Infrastructure as Code for deploying gonzaloacosta.me on Cloudflare with GitHub 
    ```
 
 3. **GitHub Repository**
-   - Repository: `gonzaloacosta/cv-landing-page`
+   - Repository: `gonzaloacosta/me`
    - GitHub Pages enabled
    - CNAME file in repository root
 
@@ -26,17 +30,25 @@ Infrastructure as Code for deploying gonzaloacosta.me on Cloudflare with GitHub 
 
 ### 1. Get Cloudflare API Token
 
-1. Login to Cloudflare Dashboard
-2. Go to **Profile** → **API Tokens** → **Create Token**
-3. Use template: **Edit zone DNS**
-4. Or create custom token with:
-   - Permissions:
-     - Zone → DNS → Edit
-     - Zone → Zone Settings → Edit
-     - Zone → Zone → Read
-   - Zone Resources:
-     - Include → Specific zone → gonzaloacosta.me
-5. Copy the token (you'll only see it once)
+**⚠️ IMPORTANT**: Your API token needs specific permissions to work with this Terraform configuration.
+
+**Quick instructions:**
+1. Login to Cloudflare Dashboard: https://dash.cloudflare.com/profile/api-tokens
+2. Click **Create Token** → **Create Custom Token**
+3. Add these permissions:
+   - Zone → Zone Settings → Edit
+   - Zone → Zone → Read
+   - Zone → DNS → Edit
+   - Zone → Page Rules → Edit
+   - Account → Account Rulesets → Edit
+   - Account → Account Settings → Read
+4. Set Zone Resources: Include → Specific zone → `gonzaloacosta.me`
+5. Set Account Resources: Include → Your account
+6. Click **Continue to summary** → **Create Token**
+7. Copy the token (you'll only see it once)
+
+**📖 For detailed step-by-step instructions with troubleshooting, see:**
+**[CLOUDFLARE-TOKEN-SETUP.md](CLOUDFLARE-TOKEN-SETUP.md)**
 
 ### 2. Get Zone ID
 
@@ -209,10 +221,30 @@ terraform destroy
 
 ## Troubleshooting
 
+### "Error: Unauthorized to access requested resource (9109)"
+
+This error means your API token is missing required permissions.
+
+**Quick fix:**
+1. Create a new API token with ALL required permissions (see step 1 above)
+2. Update `terraform.tfvars` with the new token
+3. Run `terraform plan` to verify
+
+**Required permissions checklist:**
+- [ ] Zone → Zone Settings → Edit
+- [ ] Zone → Zone → Read
+- [ ] Zone → DNS → Edit
+- [ ] Zone → Page Rules → Edit
+- [ ] Account → Account Rulesets → Edit
+- [ ] Account → Account Settings → Read
+
+**See [CLOUDFLARE-TOKEN-SETUP.md](CLOUDFLARE-TOKEN-SETUP.md) for detailed instructions.**
+
 ### "Error: Invalid Cloudflare API token"
-- Verify token has correct permissions
+- Verify token has correct permissions (see above)
 - Check token hasn't expired
 - Ensure `terraform.tfvars` has correct token
+- Test token: `curl -X GET "https://api.cloudflare.com/client/v4/zones" -H "Authorization: Bearer YOUR_TOKEN"`
 
 ### "Error: Zone not found"
 - Verify domain is added to your Cloudflare account
@@ -240,6 +272,7 @@ terraform destroy
 terraform/
 ├── .gitignore                  # Ignore state and variable files
 ├── README.md                   # This file
+├── CLOUDFLARE-TOKEN-SETUP.md   # Detailed token setup guide
 ├── main.tf                     # Main configuration
 ├── variables.tf                # Input variables
 ├── outputs.tf                  # Output values
